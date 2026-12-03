@@ -1,0 +1,34 @@
+title: Acesso suspeito à memória do LSASS
+id: a1b2c3d4-e5f6-4071-8293-445566778899
+status: experimental
+description: >
+  Detecta processos abrindo handle para lsass.exe com direitos de acesso compatíveis com leitura de memória
+  (dumping de credenciais). Depende do Sysmon EID 10 com TargetImage lsass.exe.
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Paulo Douglas
+date: 2026/12/03
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_known_good:
+    SourceImage|endswith:
+      - '\MsMpEng.exe'
+      - '\wmiprvse.exe'
+      - '\taskmgr.exe'
+  condition: selection and not filter_known_good
+falsepositives:
+  - Ferramentas de segurança/EDR e diagnósticos legítimos (ajustar whitelist por SourceImage)
+level: high

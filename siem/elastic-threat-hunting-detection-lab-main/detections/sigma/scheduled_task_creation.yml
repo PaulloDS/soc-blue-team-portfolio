@@ -1,0 +1,25 @@
+title: Criação de tarefa agendada via schtasks
+id: 7c1d2e34-8f90-4a5b-9c6d-112233445566
+status: experimental
+description: Detecta criação de tarefa agendada por linha de comando (schtasks /create), usada para persistência e execução.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Paulo Douglas
+date: 2026/12/03
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\schtasks.exe'
+    - OriginalFileName: 'schtasks.exe'
+  selection_create:
+    CommandLine|contains: '/create'
+  condition: selection_img and selection_create
+falsepositives:
+  - Software de gestão/deploy que cria tarefas agendadas (whitelist por conta/caminho)
+level: medium

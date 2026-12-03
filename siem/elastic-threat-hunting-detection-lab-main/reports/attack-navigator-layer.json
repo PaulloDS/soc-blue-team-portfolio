@@ -1,0 +1,83 @@
+{
+  "name": "ETH-Lab — cobertura de detecção",
+  "versions": {
+    "attack": "15",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Técnicas cobertas por regras do Elastic Threat Hunting & Detection Engineering Lab.",
+  "sorting": 3,
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 1,
+      "color": "#2e7d32",
+      "comment": "Acesso à memória do LSASS",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "color": "#2e7d32",
+      "comment": "Criação de tarefa agendada (schtasks /create)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "color": "#2e7d32",
+      "comment": "PowerShell com EncodedCommand",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 1,
+      "color": "#2e7d32",
+      "comment": "Limpeza de log de eventos",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 1,
+      "color": "#2e7d32",
+      "comment": "Download via certutil (Ingress Tool Transfer)",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 1,
+      "color": "#2e7d32",
+      "comment": "Conta local criada e promovida a Administrador",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 1,
+      "color": "#2e7d32",
+      "comment": "Persistência via Registry Run Key",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1562.001",
+      "score": 1,
+      "color": "#2e7d32",
+      "comment": "Exclusão adicionada ao Windows Defender",
+      "enabled": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#e8f5e9",
+      "#2e7d32"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [
+    {
+      "label": "coberto por regra(s)",
+      "color": "#2e7d32"
+    }
+  ]
+}

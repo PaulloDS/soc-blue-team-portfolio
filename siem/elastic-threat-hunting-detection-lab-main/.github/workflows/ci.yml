@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-detections:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install pytest pyyaml
+
+      - name: Regenerate Elastic rules + NDJSON
+        run: |
+          python3 tools/gen_elastic_rules.py
+          python3 tools/build_ndjson.py
+
+      - name: Regenerate catalog
+        run: python3 tools/gen_catalog.py
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Fail if generated artifacts drifted
+        run: |
+          if ! git diff --quiet; then
+            echo "::error::Artefatos gerados estão desatualizados. Rode os geradores e commite."
+            git --no-pager diff --stat
+            exit 1
+          fi

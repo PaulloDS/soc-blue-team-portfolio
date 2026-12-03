@@ -1,0 +1,10 @@
+timestamp_utc,host,technique_id,phase,source
+2026-12-03T18:20:11.004Z,VITIMA01,T1059.001,execute,atomic-red-team
+2026-12-03T18:20:41.210Z,VITIMA01,T1087.001,execute,atomic-red-team
+2026-12-03T18:21:05.880Z,VITIMA01,T1105,execute,atomic-red-team
+2026-12-03T18:21:33.051Z,VITIMA01,T1547.001,execute,atomic-red-team
+2026-12-03T18:22:02.770Z,VITIMA01,T1053.005,execute,atomic-red-team
+2026-12-03T18:22:31.418Z,VITIMA01,T1136.001,execute,atomic-red-team
+2026-12-03T18:23:00.902Z,VITIMA01,T1003.001,execute,atomic-red-team
+2026-12-03T18:23:29.337Z,VITIMA01,T1562.001,execute,atomic-red-team
+2026-12-03T18:23:58.115Z,VITIMA01,T1070.001,execute,atomic-red-team

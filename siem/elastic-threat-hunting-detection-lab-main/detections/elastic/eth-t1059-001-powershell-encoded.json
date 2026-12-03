@@ -1,0 +1,47 @@
+{
+  "author": [
+    "Paulo Douglas"
+  ],
+  "license": "DRL",
+  "from": "now-9m",
+  "interval": "5m",
+  "enabled": true,
+  "risk_score": 47,
+  "severity": "medium",
+  "to": "now",
+  "max_signals": 100,
+  "index": [
+    "winlogbeat-*",
+    ".ds-winlogbeat-*",
+    "logs-*"
+  ],
+  "version": 1,
+  "rule_id": "eth-t1059-001-powershell-encoded",
+  "name": "PowerShell com EncodedCommand",
+  "description": "Execução de PowerShell com argumento -EncodedCommand (base64), comum em loaders e execução ofuscada.",
+  "type": "query",
+  "language": "kuery",
+  "query": "process.name:(\"powershell.exe\" or \"pwsh.exe\") and process.command_line:(*-enc* or *-ec * or *-EncodedCommand*)",
+  "tags": [
+    "ETH-Lab",
+    "mitre-T1059.001"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0002",
+        "name": "Execution",
+        "reference": "https://attack.mitre.org/tactics/TA0002/"
+      },
+      "technique": [
+        {
+          "id": "T1059.001",
+          "name": "Command and Scripting Interpreter: PowerShell",
+          "reference": "https://attack.mitre.org/techniques/T1059/001/"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

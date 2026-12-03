@@ -1,0 +1,47 @@
+{
+  "author": [
+    "Paulo Douglas"
+  ],
+  "license": "DRL",
+  "from": "now-9m",
+  "interval": "5m",
+  "enabled": true,
+  "risk_score": 47,
+  "severity": "medium",
+  "to": "now",
+  "max_signals": 100,
+  "index": [
+    "winlogbeat-*",
+    ".ds-winlogbeat-*",
+    "logs-*"
+  ],
+  "version": 1,
+  "rule_id": "eth-t1547-001-run-key",
+  "name": "Persistência via Registry Run Key",
+  "description": "Criação/alteração de valor em chaves Run/RunOnce (persistência em logon).",
+  "type": "query",
+  "language": "kuery",
+  "query": "event.category:registry and registry.path:(*\\\\CurrentVersion\\\\Run\\\\* or *\\\\CurrentVersion\\\\RunOnce\\\\*)",
+  "tags": [
+    "ETH-Lab",
+    "mitre-T1547.001"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0003",
+        "name": "Persistence",
+        "reference": "https://attack.mitre.org/tactics/TA0003/"
+      },
+      "technique": [
+        {
+          "id": "T1547.001",
+          "name": "Registry Run Keys / Startup Folder",
+          "reference": "https://attack.mitre.org/techniques/T1547/001/"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

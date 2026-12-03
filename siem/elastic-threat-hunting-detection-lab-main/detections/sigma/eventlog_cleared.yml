@@ -1,0 +1,28 @@
+title: Limpeza de log de eventos do Windows
+id: c3d4e5f6-0718-4293-a4b5-66778899aabb
+status: stable
+description: Detecta limpeza de log de eventos, seja pelo evento nativo 1102 (Security) / 104 (System) ou por wevtutil cl.
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: Paulo Douglas
+date: 2026/12/03
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+detection:
+  selection_native:
+    EventID:
+      - 1102   # Security log cleared
+      - 104    # System/Application log cleared
+  selection_cmd:
+    CommandLine|contains|all:
+      - 'wevtutil'
+      - ' cl '
+  selection_ps:
+    CommandLine|contains: 'Clear-EventLog'
+  condition: selection_native or selection_cmd or selection_ps
+falsepositives:
+  - Rotação/manutenção de logs muito raramente feita manualmente
+level: high

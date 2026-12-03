@@ -1,0 +1,69 @@
+# Winlogbeat — coleta Security, System, PowerShell e Sysmon e envia ao Elasticsearch do lab.
+# Os módulos (processors em JS) de security/sysmon/powershell normalizam os eventos para ECS.
+
+winlogbeat.event_logs:
+  - name: Application
+    ignore_older: 72h
+
+  - name: System
+
+  - name: Security
+    processors:
+      - script:
+          lang: javascript
+          id: security
+          file: ${path.home}/module/security/config/winlogbeat-security.js
+
+  - name: Microsoft-Windows-Sysmon/Operational
+    processors:
+      - script:
+          lang: javascript
+          id: sysmon
+          file: ${path.home}/module/sysmon/config/winlogbeat-sysmon.js
+
+  - name: Windows PowerShell
+    event_id: 400, 403, 600, 800
+    processors:
+      - script:
+          lang: javascript
+          id: powershell
+          file: ${path.home}/module/powershell/config/winlogbeat-powershell.js
+
+  - name: Microsoft-Windows-PowerShell/Operational
+    event_id: 4103, 4104, 4105, 4106
+    processors:
+      - script:
+          lang: javascript
+          id: powershell-operational
+          file: ${path.home}/module/powershell/config/winlogbeat-powershell.js
+
+  - name: Microsoft-Windows-Windows Defender/Operational
+    event_id: 1116, 1117, 5001, 5007
+
+setup.template.settings:
+  index.number_of_shards: 1
+  index.number_of_replicas: 0
+
+setup.kibana:
+  host: "http://ELK_HOST:5601"
+
+output.elasticsearch:
+  hosts: ["http://ELK_HOST:9200"]
+  username: "elastic"
+  # Em um ambiente real: usuário dedicado com privilégio mínimo ou API key.
+  password: "${ES_PWD}"
+
+processors:
+  - add_host_metadata:
+      when.not.contains.tags: forwarded
+  - add_fields:
+      target: labels
+      fields:
+        lab: eth-lab
+        role: victim
+
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: C:\ProgramData\winlogbeat\logs
+  keepfiles: 7

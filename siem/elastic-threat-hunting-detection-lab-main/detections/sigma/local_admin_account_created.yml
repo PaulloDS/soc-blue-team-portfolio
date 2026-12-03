@@ -1,0 +1,28 @@
+title: Conta local criada e adicionada a Administradores
+id: 9e2f3a45-0b1c-4d6e-8f70-778899aabbcc
+status: experimental
+description: Correlaciona criação de conta local (4720) com adição a grupo de segurança privilegiado (4732) em curto intervalo.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+  - https://attack.mitre.org/techniques/T1098/
+author: Paulo Douglas
+date: 2026/12/03
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_create:
+    EventID: 4720
+  selection_addgroup:
+    EventID: 4732
+    TargetUserName|contains:
+      - 'Administrators'
+      - 'Administradores'
+  timeframe: 5m
+  condition: selection_create and selection_addgroup
+falsepositives:
+  - Provisionamento legítimo de contas por TI
+level: high

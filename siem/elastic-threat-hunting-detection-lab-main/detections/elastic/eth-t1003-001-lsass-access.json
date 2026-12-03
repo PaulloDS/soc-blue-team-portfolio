@@ -1,0 +1,47 @@
+{
+  "author": [
+    "Paulo Douglas"
+  ],
+  "license": "DRL",
+  "from": "now-9m",
+  "interval": "5m",
+  "enabled": true,
+  "risk_score": 73,
+  "severity": "high",
+  "to": "now",
+  "max_signals": 100,
+  "index": [
+    "winlogbeat-*",
+    ".ds-winlogbeat-*",
+    "logs-*"
+  ],
+  "version": 1,
+  "rule_id": "eth-t1003-001-lsass-access",
+  "name": "Acesso à memória do LSASS",
+  "description": "Processo abrindo handle para lsass.exe com direitos compatíveis com dumping de credenciais (Sysmon EID 10).",
+  "type": "query",
+  "language": "kuery",
+  "query": "event.code:\"10\" and winlog.event_data.TargetImage:*lsass.exe and winlog.event_data.GrantedAccess:(\"0x1010\" or \"0x1410\" or \"0x1438\" or \"0x143a\" or \"0x1fffff\") and not process.name:(\"MsMpEng.exe\" or \"wmiprvse.exe\" or \"taskmgr.exe\")",
+  "tags": [
+    "ETH-Lab",
+    "mitre-T1003.001"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0006",
+        "name": "Credential Access",
+        "reference": "https://attack.mitre.org/tactics/TA0006/"
+      },
+      "technique": [
+        {
+          "id": "T1003.001",
+          "name": "OS Credential Dumping: LSASS Memory",
+          "reference": "https://attack.mitre.org/techniques/T1003/001/"
+        }
+      ]
+    }
+  ],
+  "filters": []
+}

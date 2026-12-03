@@ -1,0 +1,46 @@
+{
+  "author": [
+    "Paulo Douglas"
+  ],
+  "license": "DRL",
+  "from": "now-9m",
+  "interval": "5m",
+  "enabled": true,
+  "risk_score": 73,
+  "severity": "high",
+  "to": "now",
+  "max_signals": 100,
+  "index": [
+    "winlogbeat-*",
+    ".ds-winlogbeat-*",
+    "logs-*"
+  ],
+  "version": 1,
+  "rule_id": "eth-t1136-001-local-admin-created",
+  "name": "Conta local criada e promovida a Administrador",
+  "description": "Sequência: conta local criada (4720) seguida de adição a grupo de administradores (4732).",
+  "type": "eql",
+  "language": "eql",
+  "query": "sequence by winlog.computer_name with maxspan=5m\n  [any where event.code == \"4720\"]\n  [any where event.code == \"4732\" and (winlog.event_data.TargetUserName : \"*Administrators*\" or winlog.event_data.TargetUserName : \"*Administradores*\")]",
+  "tags": [
+    "ETH-Lab",
+    "mitre-T1136.001"
+  ],
+  "threat": [
+    {
+      "framework": "MITRE ATT&CK",
+      "tactic": {
+        "id": "TA0003",
+        "name": "Persistence",
+        "reference": "https://attack.mitre.org/tactics/TA0003/"
+      },
+      "technique": [
+        {
+          "id": "T1136.001",
+          "name": "Create Account: Local Account",
+          "reference": "https://attack.mitre.org/techniques/T1136/001/"
+        }
+      ]
+    }
+  ]
+}

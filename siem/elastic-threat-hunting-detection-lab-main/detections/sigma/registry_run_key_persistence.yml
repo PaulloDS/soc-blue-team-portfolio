@@ -1,0 +1,28 @@
+title: Persistência via Registry Run Key
+id: 5b7a9c01-6d2e-4f3a-b1c8-dd44ee55ff66
+status: experimental
+description: Detecta criação/modificação de valores em chaves Run/RunOnce, usadas para persistência em logon.
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Paulo Douglas
+date: 2026/12/03
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains:
+      - '\Software\Microsoft\Windows\CurrentVersion\Run\'
+      - '\Software\Microsoft\Windows\CurrentVersion\RunOnce\'
+      - '\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Run\'
+  filter_known_good:
+    Details|contains:
+      - 'C:\Program Files\'
+      - 'C:\Program Files (x86)\'
+  condition: selection and not filter_known_good
+falsepositives:
+  - Instaladores de software legítimos criando entradas de inicialização
+level: medium

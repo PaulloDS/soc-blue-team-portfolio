@@ -1,0 +1,6 @@
+# Plano de emulação: apenas Discovery (baixo risco, bom para o primeiro teste de telemetria)
+T1087.001   # Account Discovery: Local Account
+T1082       # System Information Discovery
+T1016       # System Network Configuration Discovery
+T1057       # Process Discovery
+T1033       # System Owner/User Discovery

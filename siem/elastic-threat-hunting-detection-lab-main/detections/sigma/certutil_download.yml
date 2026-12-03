@@ -1,0 +1,32 @@
+title: Download de arquivo via certutil (LOLBin)
+id: 2d9c4e51-3a6b-4c7d-8e92-aa11bb22cc33
+status: experimental
+description: Detecta uso do certutil para baixar arquivos (urlcache/verifyctl), técnica comum de Ingress Tool Transfer.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+  - https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+author: Paulo Douglas
+date: 2026/12/03
+tags:
+  - attack.command_and_control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\certutil.exe'
+    - OriginalFileName: 'CertUtil.exe'
+  selection_flags:
+    CommandLine|contains:
+      - 'urlcache'
+      - 'verifyctl'
+  selection_url:
+    CommandLine|contains:
+      - 'http://'
+      - 'https://'
+      - 'ftp://'
+  condition: selection_img and selection_flags and selection_url
+falsepositives:
+  - Scripts administrativos legítimos que validam certificados a partir de URLs (incomum)
+level: high

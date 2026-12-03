@@ -1,0 +1,42 @@
+[
+  {
+    "rule_id": "eth-t1059-001-powershell-encoded",
+    "technique": "T1059.001",
+    "timestamp": "2026-12-03T18:20:11.000Z"
+  },
+  {
+    "rule_id": "eth-t1105-certutil-download",
+    "technique": "T1105",
+    "timestamp": "2026-12-03T18:21:05.000Z"
+  },
+  {
+    "rule_id": "eth-t1547-001-run-key",
+    "technique": "T1547.001",
+    "timestamp": "2026-12-03T18:21:33.000Z"
+  },
+  {
+    "rule_id": "eth-t1053-005-schtasks",
+    "technique": "T1053.005",
+    "timestamp": "2026-12-03T18:22:02.000Z"
+  },
+  {
+    "rule_id": "eth-t1003-001-lsass-access",
+    "technique": "T1003.001",
+    "timestamp": "2026-12-03T18:23:00.000Z"
+  },
+  {
+    "rule_id": "eth-t1562-001-defender-exclusion",
+    "technique": "T1562.001",
+    "timestamp": "2026-12-03T18:23:28.000Z"
+  },
+  {
+    "rule_id": "eth-t1070-001-clear-eventlog",
+    "technique": "T1070.001",
+    "timestamp": "2026-12-03T18:23:58.000Z"
+  },
+  {
+    "rule_id": "eth-t1136-001-local-admin-created",
+    "technique": "T1136.001",
+    "timestamp": "2026-12-03T18:22:36.000Z"
+  }
+]

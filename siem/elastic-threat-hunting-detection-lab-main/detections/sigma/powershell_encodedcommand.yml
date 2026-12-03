@@ -1,0 +1,32 @@
+title: PowerShell com EncodedCommand ofuscado
+id: 8a3f1b20-1c7e-4d2a-9f11-ecd0a1b2c3d4
+status: experimental
+description: Detecta execução de PowerShell com argumento -EncodedCommand (base64), comum em execução ofuscada e em loaders.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Paulo Douglas
+date: 2026/12/03
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\powershell.exe'
+    - Image|endswith: '\pwsh.exe'
+    - OriginalFileName:
+        - 'PowerShell.EXE'
+        - 'pwsh.dll'
+  selection_enc:
+    CommandLine|contains:
+      - ' -e '
+      - ' -ec '
+      - ' -enc '
+      - ' -encod'
+      - ' -EncodedCommand'
+  condition: selection_img and selection_enc
+falsepositives:
+  - Ferramentas de administração legítimas que usam comandos codificados (raro; validar o conteúdo decodificado)
+level: medium
