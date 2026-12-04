@@ -1,0 +1,116 @@
+# =============================================================================
+# Registro de ativos — empresa FICTÍCIA "NovaFin" (fintech de pagamentos)
+#
+# O inventário técnico diz QUAL criptografia existe; este registro diz QUANTO ela
+# importa. Campos usados pelo modelo de risco (docs/03-metodologia-de-risco.md):
+#   criticality           1–5  impacto de negócio se o ativo for comprometido
+#   data_shelf_life_years X de Mosca: por quantos anos o dado precisa ficar sigiloso
+#   migration_years       Y de Mosca: tempo estimado para migrar este ativo
+#   internet_facing       exposição a coleta de tráfego por terceiros
+#   upgradeable           o produto aceita atualização para PQC? (false = "sistema travado")
+# =============================================================================
+organization: NovaFin (fictícia)
+crqc_horizon_years: 10      # Z de Mosca — PREMISSA DE CENÁRIO, não previsão. Ajuste e reavalie.
+
+assets:
+  - id: legacy-portal
+    name: Portal de Parceiros (produto de terceiro)
+    type: tls
+    host: 127.0.0.1
+    port: 8443
+    sni: legacy-portal.novafin.lab
+    owner: TI Parcerias
+    product: "PartnerGate 4.2 (fornecedor sem roadmap PQ — simulado)"
+    criticality: 3
+    data_classification: Confidencial (contratos)
+    data_shelf_life_years: 7
+    migration_years: 4
+    internet_facing: true
+    upgradeable: false
+
+  - id: corp-web
+    name: Site institucional / Internet Banking
+    type: tls
+    host: 127.0.0.1
+    port: 9443
+    sni: corp-web.novafin.lab
+    owner: Canais Digitais
+    product: nginx
+    criticality: 5
+    data_classification: Restrito (dados de clientes)
+    data_shelf_life_years: 10
+    migration_years: 2
+    internet_facing: true
+    upgradeable: true
+
+  - id: api-gateway
+    name: Gateway de APIs de Pagamento
+    type: tls
+    host: 127.0.0.1
+    port: 10443
+    sni: api-gateway.novafin.lab
+    owner: Plataforma de Pagamentos
+    product: nginx
+    criticality: 5
+    data_classification: Restrito (PAN / PCI DSS)
+    data_shelf_life_years: 10
+    migration_years: 2
+    internet_facing: true
+    upgradeable: true
+
+  - id: vpn-ssh
+    name: Bastion SSH de administração
+    type: ssh
+    host: 127.0.0.1
+    port: 2222
+    owner: Infraestrutura
+    product: OpenSSH
+    criticality: 4
+    data_classification: Restrito (credenciais administrativas)
+    data_shelf_life_years: 3
+    migration_years: 1
+    internet_facing: false
+    upgradeable: true
+
+  - id: pq-internal
+    name: Canal interno PQ (PoC ML-DSA + ML-KEM)
+    type: tls
+    host: 127.0.0.1
+    port: 11443
+    sni: pq-internal.novafin.lab
+    owner: Segurança da Informação
+    product: OpenSSL 3.5 s_server (PoC)
+    criticality: 2
+    data_classification: Interno
+    data_shelf_life_years: 5
+    migration_years: 1
+    internet_facing: false
+    upgradeable: true
+    optional: true            # só existe no cenário remediado
+
+  - id: payments-api-code
+    name: payments-api (código-fonte e configuração)
+    type: code
+    path: lab/apps/payments-api
+    owner: Plataforma de Pagamentos
+    product: Python / Node.js
+    criticality: 5
+    data_classification: Restrito (PAN / PCI DSS)
+    data_shelf_life_years: 10
+    migration_years: 3
+    internet_facing: false
+    upgradeable: true
+
+  - id: internal-pki
+    name: PKI interna (raízes e chaves em disco)
+    type: files
+    path: lab/pki/out/baseline
+    remediated_path: lab/pki/out/remediated
+    owner: Segurança da Informação
+    product: OpenSSL CA
+    criticality: 5
+    data_classification: Restrito (raiz de confiança)
+    data_shelf_life_years: 20
+    migration_years: 3
+    internet_facing: false
+    upgradeable: true

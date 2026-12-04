@@ -1,0 +1,982 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3407fff6-3649-4bf1-831c-f5b26948ed72",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-04T16:28:09+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqcscan",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "org",
+      "name": "NovaFin (fictícia) — cenário baseline"
+    }
+  },
+  "components": [
+    {
+      "type": "device",
+      "bom-ref": "asset/legacy-portal",
+      "name": "Portal de Parceiros (produto de terceiro)",
+      "properties": [
+        {
+          "name": "pqc:owner",
+          "value": "TI Parcerias"
+        },
+        {
+          "name": "pqc:criticality",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/legacy-portal/TLSv1",
+      "name": "TLSv1",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1",
+          "cipherSuites": []
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/legacy-portal/TLSv1.1",
+      "name": "TLSv1.1",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.1",
+          "cipherSuites": []
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/legacy-portal/TLSv1.2",
+      "name": "TLSv1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "AES128-SHA"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha1WithRSAEncryption",
+      "name": "sha1WithRSAEncryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/ee16c572aa4953cc",
+      "name": "CN=legacy-portal.novafin.lab,O=NovaFin (ficticia),C=BR",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=legacy-portal.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "issuerName": "CN=legacy-portal.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "notValidBefore": "2026-12-04",
+          "notValidAfter": "2036-12-01",
+          "signatureAlgorithmRef": "crypto/algorithm/sha1WithRSAEncryption",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-1024",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:is_ca",
+          "value": "false"
+        },
+        {
+          "name": "pqc:quantum",
+          "value": "shor"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "asset/corp-web",
+      "name": "Site institucional / Internet Banking",
+      "properties": [
+        {
+          "name": "pqc:owner",
+          "value": "Canais Digitais"
+        },
+        {
+          "name": "pqc:criticality",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/corp-web/TLSv1.2",
+      "name": "TLSv1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": [
+            {
+              "name": "ECDHE-RSA-AES128-GCM-SHA256"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/secp256r1",
+      "name": "secp256r1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha256WithRSAEncryption",
+      "name": "sha256WithRSAEncryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/6409ed5226412367",
+      "name": "CN=corp-web.novafin.lab,O=NovaFin (ficticia),C=BR",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=corp-web.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "issuerName": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "notValidBefore": "2026-12-04",
+          "notValidAfter": "2029-03-08",
+          "signatureAlgorithmRef": "crypto/algorithm/sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:is_ca",
+          "value": "false"
+        },
+        {
+          "name": "pqc:quantum",
+          "value": "shor"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/b9800f83113e0781",
+      "name": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "issuerName": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "notValidBefore": "2026-12-04",
+          "notValidAfter": "2046-11-29",
+          "signatureAlgorithmRef": "crypto/algorithm/sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "crypto/algorithm/RSA-2048",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:is_ca",
+          "value": "true"
+        },
+        {
+          "name": "pqc:quantum",
+          "value": "shor"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "asset/api-gateway",
+      "name": "Gateway de APIs de Pagamento",
+      "properties": [
+        {
+          "name": "pqc:owner",
+          "value": "Plataforma de Pagamentos"
+        },
+        {
+          "name": "pqc:criticality",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/api-gateway/TLSv1.2",
+      "name": "TLSv1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2",
+          "cipherSuites": []
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/api-gateway/TLSv1.3",
+      "name": "TLSv1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519",
+      "name": "x25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA P-256",
+      "name": "ECDSA P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/46a09f785d63b631",
+      "name": "CN=api-gateway.novafin.lab,O=NovaFin (ficticia),C=BR",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=api-gateway.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "issuerName": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "notValidBefore": "2026-12-04",
+          "notValidAfter": "2029-03-08",
+          "signatureAlgorithmRef": "crypto/algorithm/sha256WithRSAEncryption",
+          "subjectPublicKeyRef": "crypto/algorithm/ECDSA P-256",
+          "certificateFormat": "X.509",
+          "certificateExtension": "crt"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqc:is_ca",
+          "value": "false"
+        },
+        {
+          "name": "pqc:quantum",
+          "value": "shor"
+        }
+      ]
+    },
+    {
+      "type": "device",
+      "bom-ref": "asset/vpn-ssh",
+      "name": "Bastion SSH de administração",
+      "properties": [
+        {
+          "name": "pqc:owner",
+          "value": "Infraestrutura"
+        },
+        {
+          "name": "pqc:criticality",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/diffie-hellman-group14-sha1",
+      "name": "diffie-hellman-group14-sha1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/diffie-hellman-group-exchange-sha1",
+      "name": "diffie-hellman-group-exchange-sha1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh-sha2-nistp256",
+      "name": "ecdh-sha2-nistp256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/diffie-hellman-group14-sha256",
+      "name": "diffie-hellman-group14-sha256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keygen"
+          ]
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA-256",
+      "name": "ECDSA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign"
+          ]
+        }
+      }
+    },
+    {
+      "type": "application",
+      "bom-ref": "asset/payments-api-code",
+      "name": "payments-api (código-fonte e configuração)",
+      "properties": [
+        {
+          "name": "pqc:owner",
+          "value": "Plataforma de Pagamentos"
+        },
+        {
+          "name": "pqc:criticality",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/JWT alg em config",
+      "name": "JWT alg em config",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "signature"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/settings.yaml#L3"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA key-wrapping em config",
+      "name": "RSA key-wrapping em config",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "encryption"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/settings.yaml#L10"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/TLS mínimo legado",
+      "name": "TLS mínimo legado",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "protocol"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/settings.yaml#L6"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/AES-128 em config",
+      "name": "AES-128 em config",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "nistQuantumSecurityLevel": 1,
+          "cryptoFunctions": [
+            "symmetric"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/settings.yaml#L9"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/MD5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "hash"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/legacy_utils.py#L6"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA-1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "hash"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/legacy_utils.py#L10"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDH key agreement",
+      "name": "ECDH key agreement",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "key-establishment"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/partner_link.py#L12"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/EC keygen",
+      "name": "EC keygen",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "key-establishment"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/partner_link.py#L17"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/JWT RSA/ECDSA signature",
+      "name": "JWT RSA/ECDSA signature",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "signature"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/tokens.py#L13"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA keygen",
+      "name": "RSA keygen",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "encryption"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/vault.py#L13"
+          },
+          {
+            "location": "src/webhook-signer.js#L4"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-OAEP (key wrapping)",
+      "name": "RSA-OAEP (key wrapping)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "encryption"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/vault.py#L21"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/AES-128",
+      "name": "AES-128",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "nistQuantumSecurityLevel": 1,
+          "cryptoFunctions": [
+            "symmetric"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/vault.py#L17"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA-SHA1 signature",
+      "name": "RSA-SHA1 signature",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "signature"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/webhook-signer.js#L7"
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/payments-api-code/ecdh_static_p256.pem",
+      "name": "ecdh_static_p256.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "crypto/algorithm/ECDSA P-256",
+          "size": 256
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/payments-api-code/jwt_signing_rs256.pem",
+      "name": "jwt_signing_rs256.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "crypto/algorithm/RSA-2048",
+          "size": 2048
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/payments-api-code/partner_bank_rsa_pub.pem",
+      "name": "partner_bank_rsa_pub.pem",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "crypto/algorithm/RSA-2048",
+          "size": 2048
+        }
+      }
+    },
+    {
+      "type": "data",
+      "bom-ref": "asset/internal-pki",
+      "name": "PKI interna (raízes e chaves em disco)",
+      "properties": [
+        {
+          "name": "pqc:owner",
+          "value": "Segurança da Informação"
+        },
+        {
+          "name": "pqc:criticality",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/internal-pki/api-gateway.key",
+      "name": "api-gateway.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "crypto/algorithm/ECDSA P-256",
+          "size": 256
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/internal-pki/corp-web.key",
+      "name": "corp-web.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "crypto/algorithm/RSA-2048",
+          "size": 2048
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/internal-pki/legacy-portal.key",
+      "name": "legacy-portal.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "crypto/algorithm/RSA-1024",
+          "size": 1024
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/internal-pki/root-ca.key",
+      "name": "root-ca.key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "crypto/algorithm/RSA-2048",
+          "size": 2048
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "asset/legacy-portal",
+      "dependsOn": [
+        "crypto/certificate/ee16c572aa4953cc",
+        "crypto/protocol/legacy-portal/TLSv1",
+        "crypto/protocol/legacy-portal/TLSv1.1",
+        "crypto/protocol/legacy-portal/TLSv1.2"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/ee16c572aa4953cc",
+      "dependsOn": [
+        "crypto/algorithm/RSA-1024",
+        "crypto/algorithm/sha1WithRSAEncryption"
+      ]
+    },
+    {
+      "ref": "asset/corp-web",
+      "dependsOn": [
+        "crypto/algorithm/secp256r1",
+        "crypto/certificate/6409ed5226412367",
+        "crypto/certificate/b9800f83113e0781",
+        "crypto/protocol/corp-web/TLSv1.2"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/6409ed5226412367",
+      "dependsOn": [
+        "crypto/algorithm/RSA-2048",
+        "crypto/algorithm/sha256WithRSAEncryption"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/b9800f83113e0781",
+      "dependsOn": [
+        "crypto/algorithm/RSA-2048",
+        "crypto/algorithm/sha256WithRSAEncryption"
+      ]
+    },
+    {
+      "ref": "asset/api-gateway",
+      "dependsOn": [
+        "crypto/algorithm/secp256r1",
+        "crypto/algorithm/x25519",
+        "crypto/certificate/46a09f785d63b631",
+        "crypto/certificate/b9800f83113e0781",
+        "crypto/protocol/api-gateway/TLSv1.2",
+        "crypto/protocol/api-gateway/TLSv1.3"
+      ]
+    },
+    {
+      "ref": "crypto/certificate/46a09f785d63b631",
+      "dependsOn": [
+        "crypto/algorithm/ECDSA P-256",
+        "crypto/algorithm/sha256WithRSAEncryption"
+      ]
+    },
+    {
+      "ref": "asset/vpn-ssh",
+      "dependsOn": [
+        "crypto/algorithm/ECDSA-256",
+        "crypto/algorithm/RSA-2048",
+        "crypto/algorithm/diffie-hellman-group-exchange-sha1",
+        "crypto/algorithm/diffie-hellman-group14-sha1",
+        "crypto/algorithm/diffie-hellman-group14-sha256",
+        "crypto/algorithm/ecdh-sha2-nistp256"
+      ]
+    },
+    {
+      "ref": "asset/payments-api-code",
+      "dependsOn": [
+        "crypto/algorithm/AES-128",
+        "crypto/algorithm/AES-128 em config",
+        "crypto/algorithm/EC keygen",
+        "crypto/algorithm/ECDH key agreement",
+        "crypto/algorithm/JWT RSA/ECDSA signature",
+        "crypto/algorithm/JWT alg em config",
+        "crypto/algorithm/MD5",
+        "crypto/algorithm/RSA key-wrapping em config",
+        "crypto/algorithm/RSA keygen",
+        "crypto/algorithm/RSA-OAEP (key wrapping)",
+        "crypto/algorithm/RSA-SHA1 signature",
+        "crypto/algorithm/SHA-1",
+        "crypto/algorithm/TLS mínimo legado",
+        "crypto/certificate/b9800f83113e0781",
+        "crypto/key/payments-api-code/ecdh_static_p256.pem",
+        "crypto/key/payments-api-code/jwt_signing_rs256.pem",
+        "crypto/key/payments-api-code/partner_bank_rsa_pub.pem"
+      ]
+    },
+    {
+      "ref": "asset/internal-pki",
+      "dependsOn": [
+        "crypto/certificate/46a09f785d63b631",
+        "crypto/certificate/6409ed5226412367",
+        "crypto/certificate/b9800f83113e0781",
+        "crypto/certificate/ee16c572aa4953cc",
+        "crypto/key/internal-pki/api-gateway.key",
+        "crypto/key/internal-pki/corp-web.key",
+        "crypto/key/internal-pki/legacy-portal.key",
+        "crypto/key/internal-pki/root-ca.key"
+      ]
+    }
+  ]
+}

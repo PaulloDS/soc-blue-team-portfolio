@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Fri Dec  4 13:28:14 2026 as: nmap -Pn -sV -p 8443,9443,10443,11443,2222 -&#45;script ssl-enum-ciphers,ssl-cert,ssh2-enum-algos,ssh-hostkey -oX ./results/remediated/raw/nmap.xml -oN ./results/remediated/raw/nmap.txt 127.0.0.1 -->
+<nmaprun scanner="nmap" args="nmap -Pn -sV -p 8443,9443,10443,11443,2222 -&#45;script ssl-enum-ciphers,ssl-cert,ssh2-enum-algos,ssh-hostkey -oX ./results/remediated/raw/nmap.xml -oN ./results/remediated/raw/nmap.txt 127.0.0.1" start="1796401694" startstr="Fri Dec  4 13:28:14 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="5" services="2222,8443,9443,10443,11443"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1796401694" endtime="1796401713"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames>
+<hostname name="localhost" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="2222"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="9.6p1 Ubuntu 3ubuntu13.20" extrainfo="Ubuntu Linux; protocol 2.0" ostype="Linux" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:9.6p1</cpe><cpe>cpe:/o:linux:linux_kernel</cpe></service><script id="ssh2-enum-algos" output="&#xa;  kex_algorithms: (4)&#xa;      sntrup761x25519-sha512@openssh.com&#xa;      curve25519-sha256&#xa;      ext-info-s&#xa;      kex-strict-s-v00@openssh.com&#xa;  server_host_key_algorithms: (2)&#xa;      ssh-ed25519&#xa;      ecdsa-sha2-nistp384&#xa;  encryption_algorithms: (2)&#xa;      aes256-gcm@openssh.com&#xa;      chacha20-poly1305@openssh.com&#xa;  mac_algorithms: (2)&#xa;      hmac-sha2-512-etm@openssh.com&#xa;      hmac-sha2-256-etm@openssh.com&#xa;  compression_algorithms: (2)&#xa;      none&#xa;      zlib@openssh.com"><table key="kex_algorithms">
+<elem>sntrup761x25519-sha512@openssh.com</elem>
+<elem>curve25519-sha256</elem>
+<elem>ext-info-s</elem>
+<elem>kex-strict-s-v00@openssh.com</elem>
+</table>
+<table key="server_host_key_algorithms">
+<elem>ssh-ed25519</elem>
+<elem>ecdsa-sha2-nistp384</elem>
+</table>
+<table key="encryption_algorithms">
+<elem>aes256-gcm@openssh.com</elem>
+<elem>chacha20-poly1305@openssh.com</elem>
+</table>
+<table key="mac_algorithms">
+<elem>hmac-sha2-512-etm@openssh.com</elem>
+<elem>hmac-sha2-256-etm@openssh.com</elem>
+</table>
+<table key="compression_algorithms">
+<elem>none</elem>
+<elem>zlib@openssh.com</elem>
+</table>
+</script></port>
+<port protocol="tcp" portid="8443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" version="1.28.0" tunnel="ssl" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx:1.28.0</cpe></service><script id="ssl-cert" output="Subject: commonName=legacy-portal.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Subject Alternative Name: DNS:legacy-portal.novafin.lab, DNS:localhost, IP Address:127.0.0.1&#xa;Issuer: commonName=NovaFin Root CA G2 (P-384)/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Public Key type: ec&#xa;Public Key bits: 384&#xa;Signature Algorithm: ecdsa-with-SHA384&#xa;Not valid before: 2026-12-04T16:26:22&#xa;Not valid after:  2027-06-22T16:26:22&#xa;MD5:   8772:ebd8:74a3:da44:82df:a3dd:f917:e5f5&#xa;SHA-1: 7002:4186:2717:a263:0fdb:3055:7e93:56dd:1d25:e6d2"><table key="subject">
+<elem key="commonName">legacy-portal.novafin.lab</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="issuer">
+<elem key="commonName">NovaFin Root CA G2 (P-384)</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="pubkey">
+<elem key="type">ec</elem>
+<elem key="bits">384</elem>
+<table key="ecdhparams">
+<table key="curve_params">
+<elem key="ec_curve_type">namedcurve</elem>
+<elem key="curve">secp384r1</elem>
+</table>
+</table>
+</table>
+<table key="extensions">
+<table>
+<elem key="name">X509v3 Basic Constraints</elem>
+<elem key="value">CA:FALSE</elem>
+<elem key="critical">true</elem>
+</table>
+<table>
+<elem key="name">X509v3 Key Usage</elem>
+<elem key="value">Digital Signature, Key Encipherment</elem>
+<elem key="critical">true</elem>
+</table>
+<table>
+<elem key="name">X509v3 Extended Key Usage</elem>
+<elem key="value">TLS Web Server Authentication</elem>
+</table>
+<table>
+<elem key="name">X509v3 Subject Alternative Name</elem>
+<elem key="value">DNS:legacy-portal.novafin.lab, DNS:localhost, IP Address:127.0.0.1</elem>
+</table>
+<table>
+<elem key="name">X509v3 Subject Key Identifier</elem>
+<elem key="value">96:37:0B:1E:59:F2:93:D7:A9:B0:26:30:0E:D2:57:B2:BA:F3:4D:27</elem>
+</table>
+<table>
+<elem key="name">X509v3 Authority Key Identifier</elem>
+<elem key="value">45:C9:18:20:BD:9C:4D:50:E8:65:FF:03:B6:7F:D5:DF:C3:07:79:0D</elem>
+</table>
+</table>
+<elem key="sig_algo">ecdsa-with-SHA384</elem>
+<table key="validity">
+<elem key="notBefore">2026-12-04T16:26:22</elem>
+<elem key="notAfter">2027-06-22T16:26:22</elem>
+</table>
+<elem key="md5">8772ebd874a3da4482dfa3ddf917e5f5</elem>
+<elem key="sha1">700241862717a2630fdb30557e9356dd1d25e6d2</elem>
+<elem key="pem">-&#45;&#45;&#45;&#45;BEGIN CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;MIICijCCAhCgAwIBAgIUamuOq8Oxv90Q2XOLJddZOsFy7i4wCgYIKoZIzj0EAwMw&#xa;TzELMAkGA1UEBhMCQlIxGzAZBgNVBAoMEk5vdmFGaW4gKGZpY3RpY2lhKTEjMCEG&#xa;A1UEAwwaTm92YUZpbiBSb290IENBIEcyIChQLTM4NCkwHhcNMjYxMjA0MTYyNjIy&#xa;WhcNMjcwNjIyMTYyNjIyWjBOMQswCQYDVQQGEwJCUjEbMBkGA1UECgwSTm92YUZp&#xa;biAoZmljdGljaWEpMSIwIAYDVQQDDBlsZWdhY3ktcG9ydGFsLm5vdmFmaW4ubGFi&#xa;MHYwEAYHKoZIzj0CAQYFK4EEACIDYgAEz01kU9995NbYGf7jZuRhc0m+wSdq00hL&#xa;SdDnGE+M+47KIsacGCoQBSgoQqCnXzkTbxylmvGvqBPCf7zVGS94fNmA/5MQP5JA&#xa;mzXbCqmt85OCKkymwKf1uYB6n9xb1UKfo4GtMIGqMAwGA1UdEwEB/wQCMAAwDgYD&#xa;VR0PAQH/BAQDAgWgMBMGA1UdJQQMMAoGCCsGAQUFBwMBMDUGA1UdEQQuMCyCGWxl&#xa;Z2FjeS1wb3J0YWwubm92YWZpbi5sYWKCCWxvY2FsaG9zdIcEfwAAATAdBgNVHQ4E&#xa;FgQUljcLHlnyk9epsCYwDtJXsrrzTScwHwYDVR0jBBgwFoAURckYIL2cTVDoZf8D&#xa;tn/V38MHeQ0wCgYIKoZIzj0EAwMDaAAwZQIxAK+C3T7WS0rdku95p3bVDmQG2LPx&#xa;4d+7ZOTx91ujKZz9v42f+3ka1jXofEf/HOg+4wIwMAWyTx72qKC5+hsAQuv9aBet&#xa;zBaSJpxoYUjqpCHNhnBG8lngrBQqTkr4iFQNqwa9&#xa;-&#45;&#45;&#45;&#45;END CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;</elem>
+</script><script id="http-server-header" output="nginx/1.28.0"><elem>nginx/1.28.0</elem>
+</script><script id="ssl-enum-ciphers" output="&#xa;  TLSv1.2: &#xa;    ciphers: &#xa;      TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (secp384r1) - A&#xa;    compressors: &#xa;      NULL&#xa;    cipher preference: indeterminate&#xa;    cipher preference error: Too few ciphers supported&#xa;  least strength: A"><table key="TLSv1.2">
+<table key="ciphers">
+<table>
+<elem key="strength">A</elem>
+<elem key="kex_info">secp384r1</elem>
+<elem key="name">TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384</elem>
+</table>
+</table>
+<table key="compressors">
+<elem>NULL</elem>
+</table>
+<elem key="cipher preference">indeterminate</elem>
+<elem key="cipher preference error">Too few ciphers supported</elem>
+</table>
+<elem key="least strength">A</elem>
+</script></port>
+<port protocol="tcp" portid="9443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" version="1.28.0" tunnel="ssl" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx:1.28.0</cpe></service><script id="ssl-cert" output="Subject: commonName=corp-web.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Subject Alternative Name: DNS:corp-web.novafin.lab, DNS:localhost, IP Address:127.0.0.1&#xa;Issuer: commonName=NovaFin Root CA G2 (P-384)/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Public Key type: ec&#xa;Public Key bits: 384&#xa;Signature Algorithm: ecdsa-with-SHA384&#xa;Not valid before: 2026-12-04T16:26:22&#xa;Not valid after:  2027-06-22T16:26:22&#xa;MD5:   6e5f:b96f:e3df:f68b:d91c:cf0e:cfce:643a&#xa;SHA-1: 94d7:7cc2:9a7e:3dbb:ad5f:cf21:a2ca:0081:950b:8388"><table key="subject">
+<elem key="commonName">corp-web.novafin.lab</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="issuer">
+<elem key="commonName">NovaFin Root CA G2 (P-384)</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="pubkey">
+<elem key="type">ec</elem>
+<elem key="bits">384</elem>
+<table key="ecdhparams">
+<table key="curve_params">
+<elem key="ec_curve_type">namedcurve</elem>
+<elem key="curve">secp384r1</elem>
+</table>
+</table>
+</table>
+<table key="extensions">
+<table>
+<elem key="name">X509v3 Basic Constraints</elem>
+<elem key="value">CA:FALSE</elem>
+<elem key="critical">true</elem>
+</table>
+<table>
+<elem key="name">X509v3 Key Usage</elem>
+<elem key="value">Digital Signature, Key Encipherment</elem>
+<elem key="critical">true</elem>
+</table>
+<table>
+<elem key="name">X509v3 Extended Key Usage</elem>
+<elem key="value">TLS Web Server Authentication</elem>
+</table>
+<table>
+<elem key="name">X509v3 Subject Alternative Name</elem>
+<elem key="value">DNS:corp-web.novafin.lab, DNS:localhost, IP Address:127.0.0.1</elem>
+</table>
+<table>
+<elem key="name">X509v3 Subject Key Identifier</elem>
+<elem key="value">04:B1:88:79:DB:45:45:CD:21:FC:A5:80:B2:D4:9B:58:D0:BF:42:C9</elem>
+</table>
+<table>
+<elem key="name">X509v3 Authority Key Identifier</elem>
+<elem key="value">45:C9:18:20:BD:9C:4D:50:E8:65:FF:03:B6:7F:D5:DF:C3:07:79:0D</elem>
+</table>
+</table>
+<elem key="sig_algo">ecdsa-with-SHA384</elem>
+<table key="validity">
+<elem key="notBefore">2026-12-04T16:26:22</elem>
+<elem key="notAfter">2027-06-22T16:26:22</elem>
+</table>
+<elem key="md5">6e5fb96fe3dff68bd91ccf0ecfce643a</elem>
+<elem key="sha1">94d77cc29a7e3dbbad5fcf21a2ca0081950b8388</elem>
+<elem key="pem">-&#45;&#45;&#45;&#45;BEGIN CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;MIICgDCCAgagAwIBAgIUamuOq8Oxv90Q2XOLJddZOsFy7i8wCgYIKoZIzj0EAwMw&#xa;TzELMAkGA1UEBhMCQlIxGzAZBgNVBAoMEk5vdmFGaW4gKGZpY3RpY2lhKTEjMCEG&#xa;A1UEAwwaTm92YUZpbiBSb290IENBIEcyIChQLTM4NCkwHhcNMjYxMjA0MTYyNjIy&#xa;WhcNMjcwNjIyMTYyNjIyWjBJMQswCQYDVQQGEwJCUjEbMBkGA1UECgwSTm92YUZp&#xa;biAoZmljdGljaWEpMR0wGwYDVQQDDBRjb3JwLXdlYi5ub3ZhZmluLmxhYjB2MBAG&#xa;ByqGSM49AgEGBSuBBAAiA2IABBP95JkgtmB0pRTjA72VoAJ/cGlirAn5zSKzsY1J&#xa;loKxxGnzfEFGM0EzMDJaRwVsv4Qm4SlS+4FfsXswbo5n9nLM9Et0WzSj+YlDp9GF&#xa;LA9L0CK5+0+bFET614nPixzMZaOBqDCBpTAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB&#xa;/wQEAwIFoDATBgNVHSUEDDAKBggrBgEFBQcDATAwBgNVHREEKTAnghRjb3JwLXdl&#xa;Yi5ub3ZhZmluLmxhYoIJbG9jYWxob3N0hwR/AAABMB0GA1UdDgQWBBQEsYh520VF&#xa;zSH8pYCy1JtY0L9CyTAfBgNVHSMEGDAWgBRFyRggvZxNUOhl/wO2f9Xfwwd5DTAK&#xa;BggqhkjOPQQDAwNoADBlAjEAypS8W6ZVIYEHbAbUCFVneF1e0lqiE3qA8il1yRO9&#xa;BRErFT4oOMj9jcUWJadkquvNAjAitclpfMNe2zDF7nuDMqAfV3UPNRLus3jfKibg&#xa;eIIo+WO1eI10BUbbNv93zazXaCo=&#xa;-&#45;&#45;&#45;&#45;END CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;</elem>
+</script><script id="http-server-header" output="nginx/1.28.0"><elem>nginx/1.28.0</elem>
+</script></port>
+<port protocol="tcp" portid="10443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="cirrossp" tunnel="ssl" method="table" conf="3"/></port>
+<port protocol="tcp" portid="11443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="unknown" tunnel="ssl" method="table" conf="3"/></port>
+</ports>
+<times srtt="31" rttvar="1607" to="100000"/>
+</host>
+<runstats><finished time="1796401713" timestr="Fri Dec  4 13:28:33 2026" summary="Nmap done at Fri Dec  4 13:28:33 2026; 1 IP address (1 host up) scanned in 18.86 seconds" elapsed="18.86" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Fri Dec  4 13:26:27 2026 as: nmap -Pn -sV -p 8443,9443,10443,2222 -&#45;script ssl-enum-ciphers,ssl-cert,ssh2-enum-algos,ssh-hostkey -oX ./results/baseline/raw/nmap.xml -oN ./results/baseline/raw/nmap.txt 127.0.0.1 -->
+<nmaprun scanner="nmap" args="nmap -Pn -sV -p 8443,9443,10443,2222 -&#45;script ssl-enum-ciphers,ssl-cert,ssh2-enum-algos,ssh-hostkey -oX ./results/baseline/raw/nmap.xml -oN ./results/baseline/raw/nmap.txt 127.0.0.1" start="1796401587" startstr="Fri Dec  4 13:26:27 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="4" services="2222,8443,9443,10443"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1796401587" endtime="1796401599"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames>
+<hostname name="localhost" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="2222"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ssh" product="OpenSSH" version="9.6p1 Ubuntu 3ubuntu13.20" extrainfo="Ubuntu Linux; protocol 2.0" ostype="Linux" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:9.6p1</cpe><cpe>cpe:/o:linux:linux_kernel</cpe></service><script id="ssh-hostkey" output="&#xa;  2048 90:d7:43:21:db:42:6b:1c:f3:77:3d:f2:38:72:7e:b1 (RSA)&#xa;  256 f6:2e:99:02:27:0d:14:d9:0f:c5:04:c3:19:7e:34:a5 (ECDSA)"><table>
+<elem key="fingerprint">90d74321db426b1cf3773df238727eb1</elem>
+<elem key="bits">2048</elem>
+<elem key="type">ssh-rsa</elem>
+<elem key="key">AAAAB3NzaC1yc2EAAAADAQABAAABAQCg4ygoOacXiDp0R1dZhKjjCbQCq5S8Pq/+t8jc0hc4MmOWm3yPbIvoNMg/aKHcWdLxiqtfTEm7WQXlGMaS1ZxwhJEaHBQCNT68dOv4fZM9knngZ50LTtWnM7vUDItxTsZEvl08av/IeXPFVHLokRh8qKtKuNs+F5I+YdMvEqIp9mc0ewrziu2JYQe/DDseXFQC2LNCLrPnW0PY2uRVdpKaYIgmddC3Ul6r5tKNnTU8Q+i7WVWDEuOSYuEAedQ9AejxoJyn04Mr5GLOk0ogplnXxBdSRczBgfQO8DGN9txJeT2ypPR4q6x2G4VjxRwHqfgix6CTjtPdN7HN6Bc3q5od</elem>
+</table>
+<table>
+<elem key="fingerprint">f62e9902270d14d90fc504c3197e34a5</elem>
+<elem key="bits">256</elem>
+<elem key="type">ecdsa-sha2-nistp256</elem>
+<elem key="key">AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOueu6ySCuxYuy4rdoc058awgMZfUJc+b4H+l0RQsc6y5hwE6vBO8YAG4pc1ctU/v4E459/xlL4LmF0qimPc4UU=</elem>
+</table>
+</script><script id="ssh2-enum-algos" output="&#xa;  kex_algorithms: (6)&#xa;      diffie-hellman-group14-sha1&#xa;      diffie-hellman-group-exchange-sha1&#xa;      ecdh-sha2-nistp256&#xa;      diffie-hellman-group14-sha256&#xa;      ext-info-s&#xa;      kex-strict-s-v00@openssh.com&#xa;  server_host_key_algorithms: (3)&#xa;      rsa-sha2-256&#xa;      ssh-rsa&#xa;      ecdsa-sha2-nistp256&#xa;  encryption_algorithms: (4)&#xa;      aes128-cbc&#xa;      aes256-cbc&#xa;      aes128-ctr&#xa;      aes256-ctr&#xa;  mac_algorithms: (2)&#xa;      hmac-sha1&#xa;      hmac-sha2-256&#xa;  compression_algorithms: (2)&#xa;      none&#xa;      zlib@openssh.com"><table key="kex_algorithms">
+<elem>diffie-hellman-group14-sha1</elem>
+<elem>diffie-hellman-group-exchange-sha1</elem>
+<elem>ecdh-sha2-nistp256</elem>
+<elem>diffie-hellman-group14-sha256</elem>
+<elem>ext-info-s</elem>
+<elem>kex-strict-s-v00@openssh.com</elem>
+</table>
+<table key="server_host_key_algorithms">
+<elem>rsa-sha2-256</elem>
+<elem>ssh-rsa</elem>
+<elem>ecdsa-sha2-nistp256</elem>
+</table>
+<table key="encryption_algorithms">
+<elem>aes128-cbc</elem>
+<elem>aes256-cbc</elem>
+<elem>aes128-ctr</elem>
+<elem>aes256-ctr</elem>
+</table>
+<table key="mac_algorithms">
+<elem>hmac-sha1</elem>
+<elem>hmac-sha2-256</elem>
+</table>
+<table key="compression_algorithms">
+<elem>none</elem>
+<elem>zlib@openssh.com</elem>
+</table>
+</script></port>
+<port protocol="tcp" portid="8443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" version="1.28.0" tunnel="ssl" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx:1.28.0</cpe></service><script id="http-server-header" output="nginx/1.28.0"><elem>nginx/1.28.0</elem>
+</script><script id="ssl-enum-ciphers" output="&#xa;  TLSv1.0: &#xa;    ciphers: &#xa;      TLS_RSA_WITH_AES_128_CBC_SHA (rsa 1024) - F&#xa;      TLS_RSA_WITH_AES_256_CBC_SHA (rsa 1024) - F&#xa;      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (ecdh_x25519) - F&#xa;    compressors: &#xa;      NULL&#xa;    cipher preference: server&#xa;    warnings: &#xa;      Insecure certificate signature (SHA1), score capped at F&#xa;  TLSv1.1: &#xa;    ciphers: &#xa;      TLS_RSA_WITH_AES_128_CBC_SHA (rsa 1024) - F&#xa;      TLS_RSA_WITH_AES_256_CBC_SHA (rsa 1024) - F&#xa;      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (ecdh_x25519) - F&#xa;    compressors: &#xa;      NULL&#xa;    cipher preference: server&#xa;    warnings: &#xa;      Insecure certificate signature (SHA1), score capped at F&#xa;  TLSv1.2: &#xa;    ciphers: &#xa;      TLS_RSA_WITH_AES_128_CBC_SHA (rsa 1024) - F&#xa;      TLS_RSA_WITH_AES_256_CBC_SHA (rsa 1024) - F&#xa;      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (ecdh_x25519) - F&#xa;    compressors: &#xa;      NULL&#xa;    cipher preference: server&#xa;    warnings: &#xa;      Insecure certificate signature (SHA1), score capped at F&#xa;  least strength: F"><table key="TLSv1.0">
+<table key="ciphers">
+<table>
+<elem key="name">TLS_RSA_WITH_AES_128_CBC_SHA</elem>
+<elem key="strength">F</elem>
+<elem key="kex_info">rsa 1024</elem>
+</table>
+<table>
+<elem key="name">TLS_RSA_WITH_AES_256_CBC_SHA</elem>
+<elem key="strength">F</elem>
+<elem key="kex_info">rsa 1024</elem>
+</table>
+<table>
+<elem key="name">TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA</elem>
+<elem key="strength">F</elem>
+<elem key="kex_info">ecdh_x25519</elem>
+</table>
+</table>
+<table key="compressors">
+<elem>NULL</elem>
+</table>
+<elem key="cipher preference">server</elem>
+<table key="warnings">
+<elem>Insecure certificate signature (SHA1), score capped at F</elem>
+</table>
+</table>
+<table key="TLSv1.1">
+<table key="ciphers">
+<table>
+<elem key="name">TLS_RSA_WITH_AES_128_CBC_SHA</elem>
+<elem key="strength">F</elem>
+<elem key="kex_info">rsa 1024</elem>
+</table>
+<table>
+<elem key="name">TLS_RSA_WITH_AES_256_CBC_SHA</elem>
+<elem key="strength">F</elem>
+<elem key="kex_info">rsa 1024</elem>
+</table>
+<table>
+<elem key="name">TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA</elem>
+<elem key="strength">F</elem>
+<elem key="kex_info">ecdh_x25519</elem>
+</table>
+</table>
+<table key="compressors">
+<elem>NULL</elem>
+</table>
+<elem key="cipher preference">server</elem>
+<table key="warnings">
+<elem>Insecure certificate signature (SHA1), score capped at F</elem>
+</table>
+</table>
+<table key="TLSv1.2">
+<table key="ciphers">
+<table>
+<elem key="name">TLS_RSA_WITH_AES_128_CBC_SHA</elem>
+<elem key="strength">F</elem>
+<elem key="kex_info">rsa 1024</elem>
+</table>
+<table>
+<elem key="name">TLS_RSA_WITH_AES_256_CBC_SHA</elem>
+<elem key="strength">F</elem>
+<elem key="kex_info">rsa 1024</elem>
+</table>
+<table>
+<elem key="name">TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA</elem>
+<elem key="strength">F</elem>
+<elem key="kex_info">ecdh_x25519</elem>
+</table>
+</table>
+<table key="compressors">
+<elem>NULL</elem>
+</table>
+<elem key="cipher preference">server</elem>
+<table key="warnings">
+<elem>Insecure certificate signature (SHA1), score capped at F</elem>
+</table>
+</table>
+<elem key="least strength">F</elem>
+</script><script id="ssl-cert" output="Subject: commonName=legacy-portal.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Subject Alternative Name: DNS:legacy-portal.novafin.lab, DNS:localhost, IP Address:127.0.0.1&#xa;Issuer: commonName=legacy-portal.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Public Key type: rsa&#xa;Public Key bits: 1024&#xa;Signature Algorithm: sha1WithRSAEncryption&#xa;Not valid before: 2026-12-04T16:26:21&#xa;Not valid after:  2036-12-01T16:26:21&#xa;MD5:   4026:3bbe:b5a5:a9d5:3954:8506:b9bb:d526&#xa;SHA-1: 9b69:d4da:afb1:5d88:ab56:9c39:1377:0694:4408:12a5"><table key="subject">
+<elem key="commonName">legacy-portal.novafin.lab</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="issuer">
+<elem key="commonName">legacy-portal.novafin.lab</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="pubkey">
+<elem key="type">rsa</elem>
+<elem key="bits">1024</elem>
+<elem key="modulus">9FBEA5A6DC57CE2B4364D9C955C73169D75475D8813CE58DFC183AD213A37438F068E8F3EF7BE2FF271864908A1986E8311B8DCD949229520D653169BE297CFF225F02DD418B34F21F718D3BDCBD9CA606097DE866092650B846C20651CEE419EFBD64D085DB318B12448B39A1CBB1BD9DB4464409EE644B97AFEC3FF93EC099</elem>
+<elem key="exponent">65537</elem>
+</table>
+<table key="extensions">
+<table>
+<elem key="name">X509v3 Subject Key Identifier</elem>
+<elem key="value">9A:9A:BC:9B:6F:4F:90:40:2E:6A:48:2F:57:10:0B:F5:8B:74:43:A9</elem>
+</table>
+<table>
+<elem key="name">X509v3 Authority Key Identifier</elem>
+<elem key="value">9A:9A:BC:9B:6F:4F:90:40:2E:6A:48:2F:57:10:0B:F5:8B:74:43:A9</elem>
+</table>
+<table>
+<elem key="name">X509v3 Subject Alternative Name</elem>
+<elem key="value">DNS:legacy-portal.novafin.lab, DNS:localhost, IP Address:127.0.0.1</elem>
+</table>
+<table>
+<elem key="name">X509v3 Basic Constraints</elem>
+<elem key="value">CA:FALSE</elem>
+<elem key="critical">true</elem>
+</table>
+<table>
+<elem key="name">X509v3 Key Usage</elem>
+<elem key="value">Digital Signature, Key Encipherment</elem>
+<elem key="critical">true</elem>
+</table>
+</table>
+<elem key="sig_algo">sha1WithRSAEncryption</elem>
+<table key="validity">
+<elem key="notBefore">2026-12-04T16:26:21</elem>
+<elem key="notAfter">2036-12-01T16:26:21</elem>
+</table>
+<elem key="md5">40263bbeb5a5a9d539548506b9bbd526</elem>
+<elem key="sha1">9b69d4daafb15d88ab569c3913770694440812a5</elem>
+<elem key="pem">-&#45;&#45;&#45;&#45;BEGIN CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;MIICvjCCAiegAwIBAgIUXWMbMAr0Ni0nc6UthvnZluBEcwswDQYJKoZIhvcNAQEF&#xa;BQAwTjELMAkGA1UEBhMCQlIxGzAZBgNVBAoMEk5vdmFGaW4gKGZpY3RpY2lhKTEi&#xa;MCAGA1UEAwwZbGVnYWN5LXBvcnRhbC5ub3ZhZmluLmxhYjAeFw0yNjEyMDQxNjI2&#xa;MjFaFw0zNjEyMDExNjI2MjFaME4xCzAJBgNVBAYTAkJSMRswGQYDVQQKDBJOb3Zh&#xa;RmluIChmaWN0aWNpYSkxIjAgBgNVBAMMGWxlZ2FjeS1wb3J0YWwubm92YWZpbi5s&#xa;YWIwgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBAJ++pabcV84rQ2TZyVXHMWnX&#xa;VHXYgTzljfwYOtITo3Q48Gjo8+974v8nGGSQihmG6DEbjc2UkilSDWUxab4pfP8i&#xa;XwLdQYs08h9xjTvcvZymBgl96GYJJlC4RsIGUc7kGe+9ZNCF2zGLEkSLOaHLsb2d&#xa;tEZECe5kS5ev7D/5PsCZAgMBAAGjgZgwgZUwHQYDVR0OBBYEFJqavJtvT5BALmpI&#xa;L1cQC/WLdEOpMB8GA1UdIwQYMBaAFJqavJtvT5BALmpIL1cQC/WLdEOpMDUGA1Ud&#xa;EQQuMCyCGWxlZ2FjeS1wb3J0YWwubm92YWZpbi5sYWKCCWxvY2FsaG9zdIcEfwAA&#xa;ATAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIFoDANBgkqhkiG9w0BAQUFAAOB&#xa;gQBVh1HiR1fOQOITiLj0H/3t7L+9b+rIWXLN1g8fowCfzHqXfx75HcjadUGTTeFz&#xa;xPCt635lOgJtQ9BFeJPuVUVzgoSpzG3sHBeXCWMQTdszL2cX0ixK9awxytK8snt4&#xa;e8FwHp/N/wkBsRCie7ABfYBWD6sYrOKK1Hu1NrNPclN/8A==&#xa;-&#45;&#45;&#45;&#45;END CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;</elem>
+</script></port>
+<port protocol="tcp" portid="9443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" version="1.28.0" tunnel="ssl" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx:1.28.0</cpe></service><script id="http-server-header" output="nginx/1.28.0"><elem>nginx/1.28.0</elem>
+</script><script id="ssl-cert" output="Subject: commonName=corp-web.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Subject Alternative Name: DNS:corp-web.novafin.lab, DNS:localhost, IP Address:127.0.0.1&#xa;Issuer: commonName=NovaFin Root CA 2016/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Public Key type: rsa&#xa;Public Key bits: 2048&#xa;Signature Algorithm: sha256WithRSAEncryption&#xa;Not valid before: 2026-12-04T16:26:21&#xa;Not valid after:  2029-03-08T16:26:21&#xa;MD5:   023f:ce21:ae96:7898:3bb3:946c:9cec:253a&#xa;SHA-1: f3bf:78f6:fb2c:0c90:e87a:4cda:716c:c24b:147b:ce79"><table key="subject">
+<elem key="commonName">corp-web.novafin.lab</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="issuer">
+<elem key="commonName">NovaFin Root CA 2016</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="pubkey">
+<elem key="type">rsa</elem>
+<elem key="bits">2048</elem>
+<elem key="modulus">BE704D65F8F3FC0829E96651D8EC4F9E2D4E6BB3A86BC4CF2C895E6C61622937813FB2D0C1B92042DC8C769ED454A1C4E994A30FA222113D7290540F705AD85EA4C47BB8D3C83FD7E697EF72118DAEA980D0664FED17F16CE911A2B1BC41FBE229C49DCE460C46DEC8F27BFDDB5654E2295ABF26F90F85843198E183C139F7B17963A5F46711FFF47050AB83AEA9DC385C3D50AD8F78991AB6AADFB91330AF233460929C367F5688EB271353C42D2A00B20AE6A1A8A987075F7C99DAF2F4C706A56C13BA807D35B6BA70C8856115BC06FFAFB730ACCB71A6D249D198E3DAB57C02676863F3E19E2EE0EFB97E839018F8A64A9EBED432F82EA0A50F6C12CEA145</elem>
+<elem key="exponent">65537</elem>
+</table>
+<table key="extensions">
+<table>
+<elem key="name">X509v3 Basic Constraints</elem>
+<elem key="value">CA:FALSE</elem>
+<elem key="critical">true</elem>
+</table>
+<table>
+<elem key="name">X509v3 Key Usage</elem>
+<elem key="value">Digital Signature, Key Encipherment</elem>
+<elem key="critical">true</elem>
+</table>
+<table>
+<elem key="name">X509v3 Extended Key Usage</elem>
+<elem key="value">TLS Web Server Authentication</elem>
+</table>
+<table>
+<elem key="name">X509v3 Subject Alternative Name</elem>
+<elem key="value">DNS:corp-web.novafin.lab, DNS:localhost, IP Address:127.0.0.1</elem>
+</table>
+<table>
+<elem key="name">X509v3 Subject Key Identifier</elem>
+<elem key="value">25:B0:5F:3C:3B:A3:A1:D4:93:51:C4:56:DB:BF:BC:74:93:5C:2A:2F</elem>
+</table>
+<table>
+<elem key="name">X509v3 Authority Key Identifier</elem>
+<elem key="value">AD:75:BA:3D:BF:4A:67:A1:38:74:8F:4E:8A:40:58:23:19:1A:9F:AE</elem>
+</table>
+</table>
+<elem key="sig_algo">sha256WithRSAEncryption</elem>
+<table key="validity">
+<elem key="notBefore">2026-12-04T16:26:21</elem>
+<elem key="notAfter">2029-03-08T16:26:21</elem>
+</table>
+<elem key="md5">023fce21ae9678983bb3946c9cec253a</elem>
+<elem key="sha1">f3bf78f6fb2c0c90e87a4cda716cc24b147bce79</elem>
+<elem key="pem">-&#45;&#45;&#45;&#45;BEGIN CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;MIIDyTCCArGgAwIBAgIUQ+UfTy6PaLNAqSDiMr78PuZW1e8wDQYJKoZIhvcNAQEL&#xa;BQAwSTELMAkGA1UEBhMCQlIxGzAZBgNVBAoMEk5vdmFGaW4gKGZpY3RpY2lhKTEd&#xa;MBsGA1UEAwwUTm92YUZpbiBSb290IENBIDIwMTYwHhcNMjYxMjA0MTYyNjIxWhcN&#xa;MjkwMzA4MTYyNjIxWjBJMQswCQYDVQQGEwJCUjEbMBkGA1UECgwSTm92YUZpbiAo&#xa;ZmljdGljaWEpMR0wGwYDVQQDDBRjb3JwLXdlYi5ub3ZhZmluLmxhYjCCASIwDQYJ&#xa;KoZIhvcNAQEBBQADggEPADCCAQoCggEBAL5wTWX48/wIKelmUdjsT54tTmuzqGvE&#xa;zyyJXmxhYik3gT+y0MG5IELcjHae1FShxOmUow+iIhE9cpBUD3Ba2F6kxHu408g/&#xa;1+aX73IRja6pgNBmT+0X8WzpEaKxvEH74inEnc5GDEbeyPJ7/dtWVOIpWr8m+Q+F&#xa;hDGY4YPBOfexeWOl9GcR//RwUKuDrqncOFw9UK2PeJkatqrfuRMwryM0YJKcNn9W&#xa;iOsnE1PELSoAsgrmoaiphwdffJna8vTHBqVsE7qAfTW2unDIhWEVvAb/r7cwrMtx&#xa;ptJJ0Zjj2rV8AmdoY/Phni7g77l+g5AY+KZKnr7UMvguoKUPbBLOoUUCAwEAAaOB&#xa;qDCBpTAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggr&#xa;BgEFBQcDATAwBgNVHREEKTAnghRjb3JwLXdlYi5ub3ZhZmluLmxhYoIJbG9jYWxo&#xa;b3N0hwR/AAABMB0GA1UdDgQWBBQlsF88O6Oh1JNRxFbbv7x0k1wqLzAfBgNVHSME&#xa;GDAWgBStdbo9v0pnoTh0j06KQFgjGRqfrjANBgkqhkiG9w0BAQsFAAOCAQEAwIs4&#xa;1ehVVCrJ3GtOlIPQ4BROVZk4ToI30kuX72AS1hzFmBCy2XI3xgG27sIZFTXhiHfJ&#xa;QHAWErfcwD3YokA7BdGrcwGOiZXuX1nXnwLWnFGdbd8IylnpnCTNrENF/8hW75oZ&#xa;bvHO6EE8aaXjd6p9T8Rukaubd+ZSoDwr3PHwpvMf9h1MkDAy/TyOqcSGBBli0Qus&#xa;XzkdmrqlRIbRzz79uRKUaLAlva1MmTsAbdhmo2/cpo+u0fFq4VUYukxLaSaEs3JG&#xa;y1Dp7VC83Zqh1ajEFrklnEHjDzNjnZt7xQpqQpzjN0TeMrTs8jJ5qhWRYPyZ2d37&#xa;087fTGdUPPI5XtgG9Q==&#xa;-&#45;&#45;&#45;&#45;END CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;</elem>
+</script><script id="ssl-enum-ciphers" output="&#xa;  TLSv1.2: &#xa;    ciphers: &#xa;      TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (secp256r1) - A&#xa;      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A&#xa;      TLS_RSA_WITH_AES_256_GCM_SHA384 (rsa 2048) - A&#xa;      TLS_RSA_WITH_AES_128_GCM_SHA256 (rsa 2048) - A&#xa;    compressors: &#xa;      NULL&#xa;    cipher preference: server&#xa;  least strength: A"><table key="TLSv1.2">
+<table key="ciphers">
+<table>
+<elem key="name">TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">secp256r1</elem>
+</table>
+<table>
+<elem key="name">TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">secp256r1</elem>
+</table>
+<table>
+<elem key="name">TLS_RSA_WITH_AES_256_GCM_SHA384</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">rsa 2048</elem>
+</table>
+<table>
+<elem key="name">TLS_RSA_WITH_AES_128_GCM_SHA256</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">rsa 2048</elem>
+</table>
+</table>
+<table key="compressors">
+<elem>NULL</elem>
+</table>
+<elem key="cipher preference">server</elem>
+</table>
+<elem key="least strength">A</elem>
+</script></port>
+<port protocol="tcp" portid="10443"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" version="1.28.0" tunnel="ssl" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx:1.28.0</cpe></service><script id="http-server-header" output="nginx/1.28.0"><elem>nginx/1.28.0</elem>
+</script><script id="ssl-cert" output="Subject: commonName=api-gateway.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Subject Alternative Name: DNS:api-gateway.novafin.lab, DNS:localhost, IP Address:127.0.0.1&#xa;Issuer: commonName=NovaFin Root CA 2016/organizationName=NovaFin (ficticia)/countryName=BR&#xa;Public Key type: ec&#xa;Public Key bits: 256&#xa;Signature Algorithm: sha256WithRSAEncryption&#xa;Not valid before: 2026-12-04T16:26:21&#xa;Not valid after:  2029-03-08T16:26:21&#xa;MD5:   1609:fda9:6b52:51b9:2603:d15d:5cc0:3b10&#xa;SHA-1: d57b:19c3:24f0:c166:7b71:c564:86ed:0ea0:68e9:3030"><table key="subject">
+<elem key="commonName">api-gateway.novafin.lab</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="issuer">
+<elem key="commonName">NovaFin Root CA 2016</elem>
+<elem key="countryName">BR</elem>
+<elem key="organizationName">NovaFin (ficticia)</elem>
+</table>
+<table key="pubkey">
+<elem key="type">ec</elem>
+<elem key="bits">256</elem>
+<table key="ecdhparams">
+<table key="curve_params">
+<elem key="ec_curve_type">namedcurve</elem>
+<elem key="curve">prime256v1</elem>
+</table>
+</table>
+</table>
+<table key="extensions">
+<table>
+<elem key="name">X509v3 Basic Constraints</elem>
+<elem key="value">CA:FALSE</elem>
+<elem key="critical">true</elem>
+</table>
+<table>
+<elem key="name">X509v3 Key Usage</elem>
+<elem key="value">Digital Signature, Key Encipherment</elem>
+<elem key="critical">true</elem>
+</table>
+<table>
+<elem key="name">X509v3 Extended Key Usage</elem>
+<elem key="value">TLS Web Server Authentication</elem>
+</table>
+<table>
+<elem key="name">X509v3 Subject Alternative Name</elem>
+<elem key="value">DNS:api-gateway.novafin.lab, DNS:localhost, IP Address:127.0.0.1</elem>
+</table>
+<table>
+<elem key="name">X509v3 Subject Key Identifier</elem>
+<elem key="value">56:5E:60:A5:1D:35:60:17:61:2C:98:A0:8C:F7:17:50:55:B5:11:ED</elem>
+</table>
+<table>
+<elem key="name">X509v3 Authority Key Identifier</elem>
+<elem key="value">AD:75:BA:3D:BF:4A:67:A1:38:74:8F:4E:8A:40:58:23:19:1A:9F:AE</elem>
+</table>
+</table>
+<elem key="sig_algo">sha256WithRSAEncryption</elem>
+<table key="validity">
+<elem key="notBefore">2026-12-04T16:26:21</elem>
+<elem key="notAfter">2029-03-08T16:26:21</elem>
+</table>
+<elem key="md5">1609fda96b5251b92603d15d5cc03b10</elem>
+<elem key="sha1">d57b19c324f0c1667b71c56486ed0ea068e93030</elem>
+<elem key="pem">-&#45;&#45;&#45;&#45;BEGIN CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;MIIDBDCCAeygAwIBAgIUQ+UfTy6PaLNAqSDiMr78PuZW1fAwDQYJKoZIhvcNAQEL&#xa;BQAwSTELMAkGA1UEBhMCQlIxGzAZBgNVBAoMEk5vdmFGaW4gKGZpY3RpY2lhKTEd&#xa;MBsGA1UEAwwUTm92YUZpbiBSb290IENBIDIwMTYwHhcNMjYxMjA0MTYyNjIxWhcN&#xa;MjkwMzA4MTYyNjIxWjBMMQswCQYDVQQGEwJCUjEbMBkGA1UECgwSTm92YUZpbiAo&#xa;ZmljdGljaWEpMSAwHgYDVQQDDBdhcGktZ2F0ZXdheS5ub3ZhZmluLmxhYjBZMBMG&#xa;ByqGSM49AgEGCCqGSM49AwEHA0IABB/tBKthorXI96me2ZaBy5YrF5cVwLH5oXzj&#xa;1Q/n+R481ypww19IaFSxzRNh4MsMRYFf5uaRdSfiHveDfPGULmajgaswgagwDAYD&#xa;VR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYBBQUHAwEw&#xa;MwYDVR0RBCwwKoIXYXBpLWdhdGV3YXkubm92YWZpbi5sYWKCCWxvY2FsaG9zdIcE&#xa;fwAAATAdBgNVHQ4EFgQUVl5gpR01YBdhLJigjPcXUFW1Ee0wHwYDVR0jBBgwFoAU&#xa;rXW6Pb9KZ6E4dI9OikBYIxkan64wDQYJKoZIhvcNAQELBQADggEBAA5MH0QvzUN1&#xa;v02LtwLu7j6bdFyeLzAo2fVYUprHDuwa/RaP9FfLvDLxbIYa058+z0uqv0Kddqwr&#xa;iM+e1P7elM3Y4yFFPpTP92HBgd0NRMRmxSWGb0D1Ek71WZB3zRnmN6mNmFh0I0iJ&#xa;8btkXmbvSCvfxo/dOjrFelUM5hbF5Pove32XYaz8iSirlNkNxAv1Ok6TZsCYKyRx&#xa;KIc79xyy4MCGIrRKyz6p06JEBGFYGGudbVuqUoYcPeL+dVvGZ66g6+J3BOIWjS+3&#xa;VYx7+gRlJlnW1KvNVpPspEWN4Cr1d1rpQEdAWVH1TF86DFWrSy0OHi/wWysjOD0h&#xa;CnRiexP+qik=&#xa;-&#45;&#45;&#45;&#45;END CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;</elem>
+</script><script id="ssl-enum-ciphers" output="&#xa;  TLSv1.2: &#xa;    ciphers: &#xa;      TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 (secp256r1) - A&#xa;      TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A&#xa;      TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 (secp256r1) - A&#xa;    compressors: &#xa;      NULL&#xa;    cipher preference: client&#xa;  TLSv1.3: &#xa;    ciphers: &#xa;      TLS_AKE_WITH_AES_128_GCM_SHA256 (secp256r1) - A&#xa;      TLS_AKE_WITH_AES_256_GCM_SHA384 (secp256r1) - A&#xa;      TLS_AKE_WITH_CHACHA20_POLY1305_SHA256 (secp256r1) - A&#xa;    cipher preference: client&#xa;  least strength: A"><table key="TLSv1.2">
+<table key="ciphers">
+<table>
+<elem key="name">TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">secp256r1</elem>
+</table>
+<table>
+<elem key="name">TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">secp256r1</elem>
+</table>
+<table>
+<elem key="name">TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">secp256r1</elem>
+</table>
+</table>
+<table key="compressors">
+<elem>NULL</elem>
+</table>
+<elem key="cipher preference">client</elem>
+</table>
+<table key="TLSv1.3">
+<table key="ciphers">
+<table>
+<elem key="name">TLS_AKE_WITH_AES_128_GCM_SHA256</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">secp256r1</elem>
+</table>
+<table>
+<elem key="name">TLS_AKE_WITH_AES_256_GCM_SHA384</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">secp256r1</elem>
+</table>
+<table>
+<elem key="name">TLS_AKE_WITH_CHACHA20_POLY1305_SHA256</elem>
+<elem key="strength">A</elem>
+<elem key="kex_info">secp256r1</elem>
+</table>
+</table>
+<elem key="cipher preference">client</elem>
+</table>
+<elem key="least strength">A</elem>
+</script></port>
+</ports>
+<times srtt="48" rttvar="2142" to="100000"/>
+</host>
+<runstats><finished time="1796401599" timestr="Fri Dec  4 13:26:39 2026" summary="Nmap done at Fri Dec  4 13:26:39 2026; 1 IP address (1 host up) scanned in 12.47 seconds" elapsed="12.47" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

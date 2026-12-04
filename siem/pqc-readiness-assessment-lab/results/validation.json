@@ -1,0 +1,347 @@
+{
+  "checks": [
+    {
+      "asset": "legacy-portal",
+      "check": "TLS 1.0/1.1 desabilitados",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "legacy-portal",
+      "check": "Sem troca de chave RSA estática",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "legacy-portal",
+      "check": "TLS 1.3 habilitado",
+      "before": false,
+      "after": false,
+      "result": "EXCEÇÃO"
+    },
+    {
+      "asset": "legacy-portal",
+      "check": "Grupo híbrido PQ negociado por padrão",
+      "before": false,
+      "after": false,
+      "result": "EXCEÇÃO"
+    },
+    {
+      "asset": "legacy-portal",
+      "check": "Certificado ≥ CNSA 1.0 interino ou PQ",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "legacy-portal",
+      "check": "Assinatura do certificado sem SHA-1/MD5",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "corp-web",
+      "check": "TLS 1.0/1.1 desabilitados",
+      "before": true,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "corp-web",
+      "check": "Sem troca de chave RSA estática",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "corp-web",
+      "check": "TLS 1.3 habilitado",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "corp-web",
+      "check": "Grupo híbrido PQ negociado por padrão",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "corp-web",
+      "check": "Certificado ≥ CNSA 1.0 interino ou PQ",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "corp-web",
+      "check": "Assinatura do certificado sem SHA-1/MD5",
+      "before": true,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "api-gateway",
+      "check": "TLS 1.0/1.1 desabilitados",
+      "before": true,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "api-gateway",
+      "check": "Sem troca de chave RSA estática",
+      "before": true,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "api-gateway",
+      "check": "TLS 1.3 habilitado",
+      "before": true,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "api-gateway",
+      "check": "Grupo híbrido PQ negociado por padrão",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "api-gateway",
+      "check": "Certificado ≥ CNSA 1.0 interino ou PQ",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "api-gateway",
+      "check": "Assinatura do certificado sem SHA-1/MD5",
+      "before": true,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "vpn-ssh",
+      "check": "Sem KEX com SHA-1",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "vpn-ssh",
+      "check": "KEX híbrido PQ preferido",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    },
+    {
+      "asset": "vpn-ssh",
+      "check": "Sem ssh-rsa / CBC / hmac-sha1",
+      "before": false,
+      "after": true,
+      "result": "PASSA"
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "exceptions": 2,
+  "new_assets": [
+    "pq-internal"
+  ],
+  "score_before": 370,
+  "score_after": 153,
+  "reduction_pct": 58.6,
+  "by_level_before": {
+    "Crítico": 5,
+    "Alto": 10,
+    "Médio": 12,
+    "Baixo": 4
+  },
+  "by_level_after": {
+    "Crítico": 1,
+    "Alto": 5,
+    "Médio": 4,
+    "Baixo": 6
+  },
+  "residual_high": [
+    {
+      "asset": "payments-api-code",
+      "asset_name": "payments-api (código-fonte e configuração)",
+      "rule": "K01",
+      "title": "Cifragem/acordo de chaves RSA/ECC protegendo dados de longa retenção",
+      "category": "HNDL",
+      "category_label": "Exposição quântica — confidencialidade (HNDL)",
+      "likelihood": 5,
+      "impact": 5,
+      "score": 25,
+      "level": "Crítico",
+      "evidence": "config/settings.yaml:10 (RSA key-wrapping em config); src/partner_link.py:12 (ECDH key agreement); src/partner_link.py:17 (EC keygen); src/vault.py:13 (RSA keygen); src/vault.py:21 (RSA-OAEP (key wrapping)). Mosca: X=10 + Y=3 = 13 anos vs Z=10 (premissa).",
+      "recommendation": "Prioridade de migração: trocar key-wrapping RSA-OAEP/ECDH por ML-KEM-768/1024 (FIPS 203), idealmente híbrido, e re-embrulhar as DEKs armazenadas.",
+      "nsa_action": 5,
+      "nsa_action_label": "Atualizar produtos para habilitar PQC (cobrar fornecedores)",
+      "horizon": "Curto prazo",
+      "id": "F-001"
+    },
+    {
+      "asset": "legacy-portal",
+      "asset_name": "Portal de Parceiros (produto de terceiro)",
+      "rule": "T04",
+      "title": "Troca de chaves 100% clássica (sem ML-KEM híbrido)",
+      "category": "HNDL",
+      "category_label": "Exposição quântica — confidencialidade (HNDL)",
+      "likelihood": 5,
+      "impact": 3,
+      "score": 15,
+      "level": "Alto",
+      "evidence": "Grupo negociado: secp384r1 (TLS 1.3 indisponível — grupos híbridos impossíveis). Mosca: X=7 + Y=4 = 11 anos vs Z=10 (premissa). Captura passiva (tshark): cliente ofereceu X25519MLKEM768 e o servidor respondeu TLSv1.2/TLS1.2 ECDHE/RSA. testssl.sh FS_KEMs: \"No KEMs offered, no PQ safe key exchange\".",
+      "recommendation": "Produto não suporta PQ: isolar, encurtar retenção de dados trafegados, terminar TLS em proxy PQ e exigir roadmap do fornecedor (sistema na triagem).",
+      "nsa_action": 6,
+      "nsa_action_label": "Triar sistemas que ainda não podem migrar",
+      "horizon": "Curto prazo",
+      "id": "F-002"
+    },
+    {
+      "asset": "payments-api-code",
+      "asset_name": "payments-api (código-fonte e configuração)",
+      "rule": "K05",
+      "title": "Cliente TLS de saída aceita versão legada",
+      "category": "CLASSICO",
+      "category_label": "Risco clássico atual",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "level": "Alto",
+      "evidence": "config/settings.yaml:6 (TLS mínimo legado)",
+      "recommendation": "Fixar min_version TLSv1.2 (ideal 1.3) nas conexões de saída.",
+      "nsa_action": 2,
+      "nsa_action_label": "Migrar serviços para TLS 1.3 com PQ habilitado",
+      "horizon": "Imediato",
+      "id": "F-003"
+    },
+    {
+      "asset": "payments-api-code",
+      "asset_name": "payments-api (código-fonte e configuração)",
+      "rule": "K07",
+      "title": "2 chave(s) privada(s) junto ao código da aplicação",
+      "category": "CLASSICO",
+      "category_label": "Risco clássico atual",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "level": "Alto",
+      "evidence": "payments-api/keys/ecdh_static_p256.pem (ECDSA P-256), payments-api/keys/jwt_signing_rs256.pem (RSA-2048)",
+      "recommendation": "Mover para cofre/HSM (KMS), remover do repositório e rotacionar.",
+      "nsa_action": 1,
+      "nsa_action_label": "Inventariar o uso de criptografia",
+      "horizon": "Imediato",
+      "id": "F-004"
+    },
+    {
+      "asset": "payments-api-code",
+      "asset_name": "payments-api (código-fonte e configuração)",
+      "rule": "K08",
+      "title": "Raiz de confiança embutida na aplicação (bloqueia rotação de PKI)",
+      "category": "AGIL",
+      "category_label": "Agilidade / dívida de migração",
+      "likelihood": 3,
+      "impact": 5,
+      "score": 15,
+      "level": "Alto",
+      "evidence": "payments-api/keys/trusted_root_2016.crt → 'CN=NovaFin Root CA 2016' (RSA-2048, até 2046)",
+      "recommendation": "Ler a raiz de um trust store gerenciado (não do repositório) e incluir a nova raiz P-384/ML-DSA antes de descomissionar a antiga.",
+      "nsa_action": 3,
+      "nsa_action_label": "Estruturar ACs / raízes de confiança pós-quânticas",
+      "horizon": "Curto prazo",
+      "id": "F-005"
+    },
+    {
+      "asset": "legacy-portal",
+      "asset_name": "Portal de Parceiros (produto de terceiro)",
+      "rule": "T05",
+      "title": "TLS 1.3 não suportado (pré-requisito para PQ híbrido)",
+      "category": "AGIL",
+      "category_label": "Agilidade / dívida de migração",
+      "likelihood": 4,
+      "impact": 3,
+      "score": 12,
+      "level": "Alto",
+      "evidence": "Protocolos aceitos: TLSv1.2.",
+      "recommendation": "Registrar exceção formal com plano de substituição e controles compensatórios.",
+      "nsa_action": 6,
+      "nsa_action_label": "Triar sistemas que ainda não podem migrar",
+      "horizon": "Curto prazo",
+      "id": "F-006"
+    }
+  ],
+  "by_asset": [
+    {
+      "id": "legacy-portal",
+      "score_before": 94,
+      "score_after": 29,
+      "readiness_before": "Vulnerável hoje",
+      "readiness_after": "Clássico robusto (sem PQ)",
+      "level_before": 0,
+      "level_after": 1
+    },
+    {
+      "id": "corp-web",
+      "score_before": 81,
+      "score_after": 8,
+      "readiness_before": "Clássico robusto (sem PQ)",
+      "readiness_after": "PQ híbrido na troca de chaves",
+      "level_before": 1,
+      "level_after": 2
+    },
+    {
+      "id": "api-gateway",
+      "score_before": 41,
+      "score_after": 4,
+      "readiness_before": "Clássico robusto (sem PQ)",
+      "readiness_after": "PQ híbrido na troca de chaves",
+      "level_before": 1,
+      "level_after": 2
+    },
+    {
+      "id": "vpn-ssh",
+      "score_before": 27,
+      "score_after": 3,
+      "readiness_before": "Vulnerável hoje",
+      "readiness_after": "PQ híbrido na troca de chaves",
+      "level_before": 0,
+      "level_after": 2
+    },
+    {
+      "id": "pq-internal",
+      "score_before": null,
+      "score_after": 0,
+      "readiness_before": null,
+      "readiness_after": "PQ completo (KEX + autenticação)",
+      "level_before": null,
+      "level_after": 3
+    },
+    {
+      "id": "payments-api-code",
+      "score_before": 99,
+      "score_after": 99,
+      "readiness_before": "n/a",
+      "readiness_after": "n/a",
+      "level_before": null,
+      "level_after": null
+    },
+    {
+      "id": "internal-pki",
+      "score_before": 28,
+      "score_after": 10,
+      "readiness_before": "n/a",
+      "readiness_after": "n/a",
+      "level_before": null,
+      "level_after": null
+    }
+  ]
+}

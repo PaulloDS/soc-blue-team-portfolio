@@ -1,0 +1,63 @@
+# Nmap 7.94SVN scan initiated Fri Dec  4 13:28:14 2026 as: nmap -Pn -sV -p 8443,9443,10443,11443,2222 --script ssl-enum-ciphers,ssl-cert,ssh2-enum-algos,ssh-hostkey -oX ./results/remediated/raw/nmap.xml -oN ./results/remediated/raw/nmap.txt 127.0.0.1
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000031s latency).
+
+PORT      STATE SERVICE       VERSION
+2222/tcp  open  ssh           OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+| ssh2-enum-algos: 
+|   kex_algorithms: (4)
+|       sntrup761x25519-sha512@openssh.com
+|       curve25519-sha256
+|       ext-info-s
+|       kex-strict-s-v00@openssh.com
+|   server_host_key_algorithms: (2)
+|       ssh-ed25519
+|       ecdsa-sha2-nistp384
+|   encryption_algorithms: (2)
+|       aes256-gcm@openssh.com
+|       chacha20-poly1305@openssh.com
+|   mac_algorithms: (2)
+|       hmac-sha2-512-etm@openssh.com
+|       hmac-sha2-256-etm@openssh.com
+|   compression_algorithms: (2)
+|       none
+|_      zlib@openssh.com
+8443/tcp  open  ssl/http      nginx 1.28.0
+| ssl-cert: Subject: commonName=legacy-portal.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR
+| Subject Alternative Name: DNS:legacy-portal.novafin.lab, DNS:localhost, IP Address:127.0.0.1
+| Issuer: commonName=NovaFin Root CA G2 (P-384)/organizationName=NovaFin (ficticia)/countryName=BR
+| Public Key type: ec
+| Public Key bits: 384
+| Signature Algorithm: ecdsa-with-SHA384
+| Not valid before: 2026-12-04T16:26:22
+| Not valid after:  2027-06-22T16:26:22
+| MD5:   8772:ebd8:74a3:da44:82df:a3dd:f917:e5f5
+|_SHA-1: 7002:4186:2717:a263:0fdb:3055:7e93:56dd:1d25:e6d2
+|_http-server-header: nginx/1.28.0
+| ssl-enum-ciphers: 
+|   TLSv1.2: 
+|     ciphers: 
+|       TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (secp384r1) - A
+|     compressors: 
+|       NULL
+|     cipher preference: indeterminate
+|     cipher preference error: Too few ciphers supported
+|_  least strength: A
+9443/tcp  open  ssl/http      nginx 1.28.0
+| ssl-cert: Subject: commonName=corp-web.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR
+| Subject Alternative Name: DNS:corp-web.novafin.lab, DNS:localhost, IP Address:127.0.0.1
+| Issuer: commonName=NovaFin Root CA G2 (P-384)/organizationName=NovaFin (ficticia)/countryName=BR
+| Public Key type: ec
+| Public Key bits: 384
+| Signature Algorithm: ecdsa-with-SHA384
+| Not valid before: 2026-12-04T16:26:22
+| Not valid after:  2027-06-22T16:26:22
+| MD5:   6e5f:b96f:e3df:f68b:d91c:cf0e:cfce:643a
+|_SHA-1: 94d7:7cc2:9a7e:3dbb:ad5f:cf21:a2ca:0081:950b:8388
+|_http-server-header: nginx/1.28.0
+10443/tcp open  ssl/cirrossp?
+11443/tcp open  ssl/unknown
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Dec  4 13:28:33 2026 -- 1 IP address (1 host up) scanned in 18.86 seconds

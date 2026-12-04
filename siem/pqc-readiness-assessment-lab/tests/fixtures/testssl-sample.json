@@ -1,0 +1,46 @@
+[
+ {
+  "id": "TLS1",
+  "ip": "127.0.0.1/127.0.0.1",
+  "port": "8443",
+  "severity": "LOW",
+  "finding": "offered (deprecated)"
+ },
+ {
+  "id": "FS_KEMs",
+  "ip": "127.0.0.1/127.0.0.1",
+  "port": "8443",
+  "severity": "MEDIUM",
+  "finding": "No KEMs offered, no PQ safe key exchange"
+ },
+ {
+  "id": "cert_signatureAlgorithm",
+  "ip": "127.0.0.1/127.0.0.1",
+  "port": "8443",
+  "severity": "MEDIUM",
+  "finding": "SHA1 with RSA"
+ },
+ {
+  "id": "cert_keySize",
+  "ip": "127.0.0.1/127.0.0.1",
+  "port": "8443",
+  "severity": "MEDIUM",
+  "finding": "RSA 1024 bits (exponent is 65537)"
+ },
+ {
+  "id": "SWEET32",
+  "ip": "127.0.0.1/127.0.0.1",
+  "port": "8443",
+  "severity": "OK",
+  "cve": "CVE-2016-2183 CVE-2016-6329",
+  "cwe": "CWE-327",
+  "finding": "not vulnerable"
+ },
+ {
+  "id": "FS_TLS13_sig_algs",
+  "ip": "127.0.0.1/127.0.0.1",
+  "port": "10443",
+  "severity": "CRITICAL",
+  "finding": ""
+ }
+]

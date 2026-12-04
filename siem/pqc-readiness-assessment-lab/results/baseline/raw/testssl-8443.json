@@ -1,0 +1,631 @@
+[
+         {
+              "id"           : "engine_problem",
+              "ip"           : "/",
+              "port"         : "443",
+              "severity"     : "WARN",
+              "finding"      : "No engine or GOST support via engine with your ~/testssl/bin/openssl.Linux.x86_64"
+          }
+,         {
+              "id"           : "cmdline_ip-target",
+              "ip"           : "/",
+              "port"         : "443",
+              "severity"     : "WARN",
+              "finding"      : "Target is not a server name: results may be completely wrong, at minimum trust may show false results."
+          }
+,         {
+              "id"           : "DNS_HTTPS_rrecord",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "no resource record found"
+          }
+,         {
+              "id"           : "service",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "HTTP"
+          }
+,         {
+              "id"           : "pre_128cipher",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "No 128 cipher limit bug"
+          }
+,         {
+              "id"           : "SSLv2",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "not offered"
+          }
+,         {
+              "id"           : "SSLv3",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "not offered"
+          }
+,         {
+              "id"           : "TLS1",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "LOW",
+              "finding"      : "offered (deprecated)"
+          }
+,         {
+              "id"           : "TLS1_1",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "LOW",
+              "finding"      : "offered (deprecated)"
+          }
+,         {
+              "id"           : "TLS1_2",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "offered"
+          }
+,         {
+              "id"           : "TLS1_3",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "not offered + downgraded to weaker protocol"
+          }
+,         {
+              "id"           : "QUIC",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "WARN",
+              "finding"      : "not tested due to lack of local OpenSSL support"
+          }
+,         {
+              "id"           : "NPN",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "not offered"
+          }
+,         {
+              "id"           : "ALPN",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "http/1.1"
+          }
+,         {
+              "id"           : "FS",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "offered"
+          }
+,         {
+              "id"           : "FS_ciphers",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "ECDHE-RSA-AES128-SHA"
+          }
+,         {
+              "id"           : "FS_KEMs",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "MEDIUM",
+              "finding"      : "No KEMs offered, no PQ safe key exchange"
+          }
+,         {
+              "id"           : "FS_ECDHE_curves",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "prime256v1 secp384r1 secp521r1 X25519 X448"
+          }
+,         {
+              "id"           : "FS_TLS12_sig_algs",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "LOW",
+              "finding"      : "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA+SHA256 RSA+SHA384 RSA+SHA512 RSA+SHA224 RSA+SHA1"
+          }
+,         {
+              "id"           : "TLS_extensions",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "'max fragment length/#1' 'EC point formats/#11' 'application layer protocol negotiation/#16' 'encrypt-then-mac/#22' 'extended master secret/#23' 'session ticket/#35' 'renegotiation info/#65281'"
+          }
+,         {
+              "id"           : "TLS_misses_extension_23",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "Extended master secret extension detected"
+          }
+,         {
+              "id"           : "TLS_session_ticket",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "valid for 300 seconds only (<daily)"
+          }
+,         {
+              "id"           : "SSL_sessionID_support",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "yes"
+          }
+,         {
+              "id"           : "sessionresumption_ticket",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "supported"
+          }
+,         {
+              "id"           : "sessionresumption_ID",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "not supported"
+          }
+,         {
+              "id"           : "early_data",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "No TLS 1.3 offered"
+          }
+,         {
+              "id"           : "TLS_timestamp",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "random"
+          }
+,         {
+              "id"           : "cert_compression",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "N/A"
+          }
+,         {
+              "id"           : "clientAuth",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "none"
+          }
+,         {
+              "id"           : "cert_numbers",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "1"
+          }
+,         {
+              "id"           : "cert_signatureAlgorithm",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "MEDIUM",
+              "finding"      : "SHA1 with RSA"
+          }
+,         {
+              "id"           : "cert_keySize",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "MEDIUM",
+              "finding"      : "RSA 1024 bits (exponent is 65537)"
+          }
+,         {
+              "id"           : "cert_keyUsage",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "Digital Signature, Key Encipherment"
+          }
+,         {
+              "id"           : "cert_extKeyUsage",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "No server extended key usage information"
+          }
+,         {
+              "id"           : "cert_serialNumber",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "5D631B300AF4362D2773A52D86F9D996E044730B"
+          }
+,         {
+              "id"           : "cert_serialNumberLen",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "20"
+          }
+,         {
+              "id"           : "cert_fingerprintSHA1",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "9B69D4DAAFB15D88AB569C3913770694440812A5"
+          }
+,         {
+              "id"           : "cert_fingerprintSHA256",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "EE16C572AA4953CC8916CDF40AB0E823B8DA2CB2F20DA5C13051E785C11291D1"
+          }
+,         {
+              "id"           : "cert",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "-----BEGIN CERTIFICATE-----\\\\nMIICvjCCAiegAwIBAgIUXWMbMAr0Ni0nc6UthvnZluBEcwswDQYJKoZIhvcNAQEFBQAwTjELMAkGA1UEBhMCQlIxGzAZBgNVBAoMEk5vdmFGaW4gKGZpY3RpY2lhKTEiMCAGA1UEAwwZbGVnYWN5LXBvcnRhbC5ub3ZhZmluLmxhYjAeFw0yNjEyMDQxNjI2MjFaFw0zNjEyMDExNjI2MjFaME4xCzAJBgNVBAYTAkJSMRswGQYDVQQKDBJOb3ZhRmluIChmaWN0aWNpYSkxIjAgBgNVBAMMGWxlZ2FjeS1wb3J0YWwubm92YWZpbi5sYWIwgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBAJ++pabcV84rQ2TZyVXHMWnXVHXYgTzljfwYOtITo3Q48Gjo8+974v8nGGSQihmG6DEbjc2UkilSDWUxab4pfP8iXwLdQYs08h9xjTvcvZymBgl96GYJJlC4RsIGUc7kGe+9ZNCF2zGLEkSLOaHLsb2dtEZECe5kS5ev7D/5PsCZAgMBAAGjgZgwgZUwHQYDVR0OBBYEFJqavJtvT5BALmpIL1cQC/WLdEOpMB8GA1UdIwQYMBaAFJqavJtvT5BALmpIL1cQC/WLdEOpMDUGA1UdEQQuMCyCGWxlZ2FjeS1wb3J0YWwubm92YWZpbi5sYWKCCWxvY2FsaG9zdIcEfwAAATAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIFoDANBgkqhkiG9w0BAQUFAAOBgQBVh1HiR1fOQOITiLj0H/3t7L+9b+rIWXLN1g8fowCfzHqXfx75HcjadUGTTeFzxPCt635lOgJtQ9BFeJPuVUVzgoSpzG3sHBeXCWMQTdszL2cX0ixK9awxytK8snt4e8FwHp/N/wkBsRCie7ABfYBWD6sYrOKK1Hu1NrNPclN/8A==\\\\n-----END CERTIFICATE-----"
+          }
+,         {
+              "id"           : "cert_commonName",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "legacy-portal.novafin.lab"
+          }
+,         {
+              "id"           : "cert_commonName_wo_SNI",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "legacy-portal.novafin.lab"
+          }
+,         {
+              "id"           : "cert_subjectAltName",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "legacy-portal.novafin.lab localhost 127.0.0.1"
+          }
+,         {
+              "id"           : "cert_trust",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "Ok via SAN"
+          }
+,         {
+              "id"           : "cert_chain_of_trust",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "CRITICAL",
+              "finding"      : "failed (chain incomplete)."
+          }
+,         {
+              "id"           : "cert_certificatePolicies_EV",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "no"
+          }
+,         {
+              "id"           : "cert_expirationStatus",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "3649 >= 60 days"
+          }
+,         {
+              "id"           : "cert_notBefore",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "2026-12-04 16:26"
+          }
+,         {
+              "id"           : "cert_notAfter",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "2036-12-01 16:26"
+          }
+,         {
+              "id"           : "cert_extlifeSpan",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "HIGH",
+              "finding"      : "3650 days"
+          }
+,         {
+              "id"           : "cert_eTLS",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "not present"
+          }
+,         {
+              "id"           : "cert_crlDistributionPoints",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "--"
+          }
+,         {
+              "id"           : "cert_ocspURL",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "--"
+          }
+,         {
+              "id"           : "cert_revocation",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "HIGH",
+              "finding"      : "Neither CRL nor OCSP URI provided"
+          }
+,         {
+              "id"           : "OCSP_stapling",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "not offered"
+          }
+,         {
+              "id"           : "cert_mustStapleExtension",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "--"
+          }
+,         {
+              "id"           : "DNS_CAArecord",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "not checked IP address scan, no domain to query"
+          }
+,         {
+              "id"           : "certificate_transparency",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "--"
+          }
+,         {
+              "id"           : "certs_countServer",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "1"
+          }
+,         {
+              "id"           : "certs_list_ordering_problem",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "no"
+          }
+,         {
+              "id"           : "cert_caIssuers",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "legacy-portal.novafin.lab (NovaFin (ficticia) from BR)"
+          }
+,         {
+              "id"           : "intermediate_cert_badOCSP",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "intermediate certificate(s) is/are ok"
+          }
+,         {
+              "id"           : "heartbleed",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2014-0160",
+              "cwe"          : "CWE-119",
+              "finding"      : "not vulnerable, no heartbeat extension"
+          }
+,         {
+              "id"           : "CCS",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2014-0224",
+              "cwe"          : "CWE-310",
+              "finding"      : "not vulnerable"
+          }
+,         {
+              "id"           : "ticketbleed",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2016-9244",
+              "cwe"          : "CWE-200",
+              "finding"      : "not vulnerable"
+          }
+,         {
+              "id"           : "opossum",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2025-49812",
+              "cwe"          : "CWE-287",
+              "finding"      : "connection to port 80 failed"
+          }
+,         {
+              "id"           : "ROBOT",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2017-17382 CVE-2017-17427 CVE-2017-17428 CVE-2017-13098 CVE-2017-1000385 CVE-2017-13099 CVE-2016-6883 CVE-2012-5081 CVE-2017-6168",
+              "cwe"          : "CWE-203",
+              "finding"      : "not vulnerable"
+          }
+,         {
+              "id"           : "secure_renego",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cwe"          : "CWE-310",
+              "finding"      : "supported"
+          }
+,         {
+              "id"           : "secure_client_renego",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2011-1473",
+              "cwe"          : "CWE-310",
+              "finding"      : "not vulnerable"
+          }
+,         {
+              "id"           : "CRIME_TLS",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2012-4929",
+              "cwe"          : "CWE-310",
+              "finding"      : "not vulnerable"
+          }
+,         {
+              "id"           : "BREACH",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2013-3587",
+              "cwe"          : "CWE-310",
+              "finding"      : "not vulnerable, no gzip/deflate/compress/br HTTP compression  - only supplied '/' tested"
+          }
+,         {
+              "id"           : "POODLE_SSL",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2014-3566",
+              "cwe"          : "CWE-310",
+              "finding"      : "not vulnerable, no SSLv3"
+          }
+,         {
+              "id"           : "fallback_SCSV",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "finding"      : "supported"
+          }
+,         {
+              "id"           : "SWEET32",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2016-2183 CVE-2016-6329",
+              "cwe"          : "CWE-327",
+              "finding"      : "not vulnerable"
+          }
+,         {
+              "id"           : "FREAK",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2015-0204",
+              "cwe"          : "CWE-310",
+              "finding"      : "not vulnerable"
+          }
+,         {
+              "id"           : "DROWN",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2016-0800 CVE-2016-0703",
+              "cwe"          : "CWE-310",
+              "finding"      : "not vulnerable on this host and port"
+          }
+,         {
+              "id"           : "DROWN_hint",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "cve"          : "CVE-2016-0800 CVE-2016-0703",
+              "cwe"          : "CWE-310",
+              "finding"      : "Make sure you don't use this certificate elsewhere with SSLv2 enabled services, see https://search.censys.io/search?resource=hosts&virtual_hosts=INCLUDE&q=EE16C572AA4953CC8916CDF40AB0E823B8DA2CB2F20DA5C13051E785C11291D1"
+          }
+,         {
+              "id"           : "LOGJAM",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2015-4000",
+              "cwe"          : "CWE-310",
+              "finding"      : "not vulnerable, no DH EXPORT ciphers,"
+          }
+,         {
+              "id"           : "LOGJAM-common_primes",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2015-4000",
+              "cwe"          : "CWE-310",
+              "finding"      : "no DH key with <= TLS 1.2"
+          }
+,         {
+              "id"           : "BEAST_CBC_TLS1",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "MEDIUM",
+              "cve"          : "CVE-2011-3389",
+              "cwe"          : "CWE-20",
+              "finding"      : "AES128-SHA AES256-SHA ECDHE-RSA-AES128-SHA"
+          }
+,         {
+              "id"           : "BEAST",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "LOW",
+              "cve"          : "CVE-2011-3389",
+              "cwe"          : "CWE-20",
+              "finding"      : "VULNERABLE -- but also supports higher protocols  TLSv1.1 TLSv1.2 (likely mitigated)"
+          }
+,         {
+              "id"           : "LUCKY13",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "LOW",
+              "cve"          : "CVE-2013-0169",
+              "cwe"          : "CWE-310",
+              "finding"      : "potentially vulnerable, uses TLS CBC ciphers"
+          }
+,         {
+              "id"           : "winshock",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2014-6321",
+              "cwe"          : "CWE-94",
+              "finding"      : "not vulnerable  - curve X25519 detected"
+          }
+,         {
+              "id"           : "RC4",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "OK",
+              "cve"          : "CVE-2013-2566 CVE-2015-2808",
+              "cwe"          : "CWE-310",
+              "finding"      : "not vulnerable"
+          }
+,         {
+              "id"           : "scanTime",
+              "ip"           : "127.0.0.1/127.0.0.1",
+              "port"         : "8443",
+              "severity"     : "INFO",
+              "finding"      : "31"
+          }
+]

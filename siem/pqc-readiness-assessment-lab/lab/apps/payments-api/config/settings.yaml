@@ -1,0 +1,11 @@
+# Configuração da payments-api (FICTÍCIA)
+auth:
+  jwt_algorithm: RS256
+  jwt_key_path: keys/jwt_signing_rs256.pem
+outbound_tls:
+  min_version: TLSv1
+  verify_partner_root: keys/trusted_root_2016.crt
+vault:
+  data_key_bits: 128
+  kek_algorithm: RSA-OAEP-2048
+  retention_years: 10

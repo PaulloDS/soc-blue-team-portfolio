@@ -1,0 +1,4 @@
+cryptography>=42
+PyYAML>=6
+matplotlib>=3.8
+pytest>=8

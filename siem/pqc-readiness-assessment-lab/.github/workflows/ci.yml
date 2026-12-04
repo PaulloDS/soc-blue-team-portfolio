@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: pytest (modelo de risco, parsers, CBOM, validação)
+        run: pytest -q
+      - name: shellcheck dos scripts
+        run: shellcheck -S warning scripts/*.sh lab/pki/gen_pki.sh lab/native/run_native.sh
+      - name: CBOM é JSON CycloneDX válido
+        run: python -c "import json; [json.load(open(f)) for f in ('reports/cbom-baseline.json','reports/cbom-remediado.json')]"

@@ -1,0 +1,8 @@
+# Material criptográfico do laboratório é GERADO (lab/pki/gen_pki.sh) — nunca versionar
+lab/pki/out/
+lab/apps/payments-api/keys/*.pem
+lab/apps/payments-api/keys/*.crt
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

@@ -1,0 +1,1323 @@
+{
+  "scenario": "baseline",
+  "organization": "NovaFin (fictícia)",
+  "crqc_horizon_years": 10,
+  "collected_at": "2026-12-04T16:28:08+00:00",
+  "collector": {
+    "host": "vm",
+    "os": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "openssl_client": "OpenSSL 3.5.4 30 Sep 2025 (Library: OpenSSL 3.5.4 30 Sep 2025)",
+    "client_pq_capable": true
+  },
+  "assets": [
+    {
+      "id": "legacy-portal",
+      "name": "Portal de Parceiros (produto de terceiro)",
+      "type": "tls",
+      "host": "127.0.0.1",
+      "port": 8443,
+      "sni": "legacy-portal.novafin.lab",
+      "owner": "TI Parcerias",
+      "product": "PartnerGate 4.2 (fornecedor sem roadmap PQ — simulado)",
+      "criticality": 3,
+      "data_classification": "Confidencial (contratos)",
+      "data_shelf_life_years": 7,
+      "migration_years": 4,
+      "internet_facing": true,
+      "upgradeable": false,
+      "status": "ok",
+      "tls": {
+        "host": "127.0.0.1",
+        "port": 8443,
+        "sni": "legacy-portal.novafin.lab",
+        "openssl_client": "openssl35",
+        "default": {
+          "ok": true,
+          "protocol": "TLSv1.2",
+          "cipher": "AES128-SHA",
+          "group": "RSA-key-transport",
+          "peer_sig": null,
+          "peer_digest": null
+        },
+        "protocols": {
+          "TLSv1": true,
+          "TLSv1.1": true,
+          "TLSv1.2": true,
+          "TLSv1.3": false
+        },
+        "rsa_kex_accepted": true,
+        "client_pq_capable": true,
+        "groups": {
+          "X25519": false,
+          "secp256r1": false,
+          "secp384r1": false
+        }
+      },
+      "certificates": [
+        {
+          "source": "tls:legacy-portal",
+          "subject": "CN=legacy-portal.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=legacy-portal.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "self_signed": true,
+          "is_ca": false,
+          "serial": "5d631b300af4362d2773a52d86f9d996e044730b",
+          "not_before": "2026-12-04",
+          "not_after": "2036-12-01",
+          "validity_days": 3650,
+          "expired": false,
+          "expires_year": 2036,
+          "key_type": "RSA",
+          "key_bits": 1024,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "broken",
+            "cnsa1": false,
+            "label": "RSA-1024"
+          },
+          "signature_algorithm": "sha1WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "broken"
+          },
+          "sha256": "ee16c572aa4953cc8916cdf40ab0e823b8da2cb2f20da5c13051e785c11291d1"
+        }
+      ]
+    },
+    {
+      "id": "corp-web",
+      "name": "Site institucional / Internet Banking",
+      "type": "tls",
+      "host": "127.0.0.1",
+      "port": 9443,
+      "sni": "corp-web.novafin.lab",
+      "owner": "Canais Digitais",
+      "product": "nginx",
+      "criticality": 5,
+      "data_classification": "Restrito (dados de clientes)",
+      "data_shelf_life_years": 10,
+      "migration_years": 2,
+      "internet_facing": true,
+      "upgradeable": true,
+      "status": "ok",
+      "tls": {
+        "host": "127.0.0.1",
+        "port": 9443,
+        "sni": "corp-web.novafin.lab",
+        "openssl_client": "openssl35",
+        "default": {
+          "ok": true,
+          "protocol": "TLSv1.2",
+          "cipher": "ECDHE-RSA-AES128-GCM-SHA256",
+          "group": "prime256v1",
+          "peer_sig": "rsa_pss_rsae_sha256",
+          "peer_digest": "SHA256"
+        },
+        "protocols": {
+          "TLSv1": false,
+          "TLSv1.1": false,
+          "TLSv1.2": true,
+          "TLSv1.3": false
+        },
+        "rsa_kex_accepted": true,
+        "client_pq_capable": true,
+        "groups": {
+          "X25519": false,
+          "secp256r1": true,
+          "secp384r1": false
+        }
+      },
+      "certificates": [
+        {
+          "source": "tls:corp-web",
+          "subject": "CN=corp-web.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "self_signed": false,
+          "is_ca": false,
+          "serial": "43e51f4f2e8f68b340a920e232befc3ee656d5ef",
+          "not_before": "2026-12-04",
+          "not_after": "2029-03-08",
+          "validity_days": 825,
+          "expired": false,
+          "expires_year": 2029,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          },
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          "sha256": "6409ed5226412367fb8aa02686b54dce3c585a54923b2d12d4c8474107751a45"
+        },
+        {
+          "source": "tls:corp-web",
+          "subject": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "self_signed": true,
+          "is_ca": true,
+          "serial": "568b77e48663a1a269473aa95cc7c74e81420a39",
+          "not_before": "2026-12-04",
+          "not_after": "2046-11-29",
+          "validity_days": 7300,
+          "expired": false,
+          "expires_year": 2046,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          },
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          "sha256": "b9800f83113e078176a758167f55edac54c1f31bb5ea05ba3204c353e02bf481"
+        }
+      ]
+    },
+    {
+      "id": "api-gateway",
+      "name": "Gateway de APIs de Pagamento",
+      "type": "tls",
+      "host": "127.0.0.1",
+      "port": 10443,
+      "sni": "api-gateway.novafin.lab",
+      "owner": "Plataforma de Pagamentos",
+      "product": "nginx",
+      "criticality": 5,
+      "data_classification": "Restrito (PAN / PCI DSS)",
+      "data_shelf_life_years": 10,
+      "migration_years": 2,
+      "internet_facing": true,
+      "upgradeable": true,
+      "status": "ok",
+      "tls": {
+        "host": "127.0.0.1",
+        "port": 10443,
+        "sni": "api-gateway.novafin.lab",
+        "openssl_client": "openssl35",
+        "default": {
+          "ok": true,
+          "protocol": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384",
+          "group": "X25519",
+          "peer_sig": "ecdsa_secp256r1_sha256",
+          "peer_digest": "SHA256"
+        },
+        "protocols": {
+          "TLSv1": false,
+          "TLSv1.1": false,
+          "TLSv1.2": true,
+          "TLSv1.3": true
+        },
+        "rsa_kex_accepted": false,
+        "client_pq_capable": true,
+        "groups": {
+          "X25519": true,
+          "secp256r1": true,
+          "secp384r1": false,
+          "X25519MLKEM768": false,
+          "SecP256r1MLKEM768": false,
+          "SecP384r1MLKEM1024": false
+        },
+        "classic_client_tls13": true
+      },
+      "certificates": [
+        {
+          "source": "tls:api-gateway",
+          "subject": "CN=api-gateway.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "self_signed": false,
+          "is_ca": false,
+          "serial": "43e51f4f2e8f68b340a920e232befc3ee656d5f0",
+          "not_before": "2026-12-04",
+          "not_after": "2029-03-08",
+          "validity_days": 825,
+          "expired": false,
+          "expires_year": 2029,
+          "key_type": "EC",
+          "key_bits": 256,
+          "key_curve": "secp256r1",
+          "key": {
+            "family": "ECC",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "ECDSA P-256"
+          },
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          "sha256": "46a09f785d63b6314f97b12596d579378202cf8a1820a208759363af840b5a1b"
+        },
+        {
+          "source": "tls:api-gateway",
+          "subject": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "self_signed": true,
+          "is_ca": true,
+          "serial": "568b77e48663a1a269473aa95cc7c74e81420a39",
+          "not_before": "2026-12-04",
+          "not_after": "2046-11-29",
+          "validity_days": 7300,
+          "expired": false,
+          "expires_year": 2046,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          },
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          "sha256": "b9800f83113e078176a758167f55edac54c1f31bb5ea05ba3204c353e02bf481"
+        }
+      ]
+    },
+    {
+      "id": "vpn-ssh",
+      "name": "Bastion SSH de administração",
+      "type": "ssh",
+      "host": "127.0.0.1",
+      "port": 2222,
+      "owner": "Infraestrutura",
+      "product": "OpenSSH",
+      "criticality": 4,
+      "data_classification": "Restrito (credenciais administrativas)",
+      "data_shelf_life_years": 3,
+      "migration_years": 1,
+      "internet_facing": false,
+      "upgradeable": true,
+      "status": "ok",
+      "ssh": {
+        "host": "127.0.0.1",
+        "port": 2222,
+        "banner": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+        "kex": [
+          {
+            "name": "diffie-hellman-group14-sha1",
+            "family": "DH",
+            "quantum": "shor",
+            "classical": "weak"
+          },
+          {
+            "name": "diffie-hellman-group-exchange-sha1",
+            "family": "DH",
+            "quantum": "shor",
+            "classical": "weak"
+          },
+          {
+            "name": "ecdh-sha2-nistp256",
+            "family": "ECC",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          {
+            "name": "diffie-hellman-group14-sha256",
+            "family": "DH",
+            "quantum": "shor",
+            "classical": "ok"
+          }
+        ],
+        "hostkey_algs": [
+          {
+            "name": "rsa-sha2-256",
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          {
+            "name": "ssh-rsa",
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "weak"
+          },
+          {
+            "name": "ecdsa-sha2-nistp256",
+            "family": "ECC",
+            "quantum": "shor",
+            "classical": "ok"
+          }
+        ],
+        "ciphers": [
+          {
+            "name": "aes128-cbc",
+            "classical": "weak"
+          },
+          {
+            "name": "aes256-cbc",
+            "classical": "weak"
+          },
+          {
+            "name": "aes128-ctr",
+            "classical": "ok"
+          },
+          {
+            "name": "aes256-ctr",
+            "classical": "ok"
+          }
+        ],
+        "macs": [
+          "hmac-sha1",
+          "hmac-sha2-256"
+        ],
+        "hostkeys": [
+          {
+            "type": "RSA",
+            "bits": 2048,
+            "fingerprint": "SHA256:n2czV02/OIz4GfrWQtb5R0KUMzf0TeIT6/9HnAtqF/A"
+          },
+          {
+            "type": "ECDSA",
+            "bits": 256,
+            "fingerprint": "SHA256:xwc36sxX+SdoRPOwR2UqVN02RbLpWfcHZ5NKQdftF1c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "payments-api-code",
+      "name": "payments-api (código-fonte e configuração)",
+      "type": "code",
+      "path": "lab/apps/payments-api",
+      "owner": "Plataforma de Pagamentos",
+      "product": "Python / Node.js",
+      "criticality": 5,
+      "data_classification": "Restrito (PAN / PCI DSS)",
+      "data_shelf_life_years": 10,
+      "migration_years": 3,
+      "internet_facing": false,
+      "upgradeable": true,
+      "status": "ok",
+      "code_hits": [
+        {
+          "rule": "CFG-JWT-ALG",
+          "file": "config/settings.yaml",
+          "line": 3,
+          "snippet": "jwt_algorithm: RS256",
+          "primitive": "JWT alg em config",
+          "family": "RSA/ECC",
+          "usage": "signature",
+          "quantum": "shor",
+          "classical": "ok"
+        },
+        {
+          "rule": "CFG-RSA-KEK",
+          "file": "config/settings.yaml",
+          "line": 10,
+          "snippet": "kek_algorithm: RSA-OAEP-2048",
+          "primitive": "RSA key-wrapping em config",
+          "family": "RSA",
+          "usage": "encryption",
+          "quantum": "shor",
+          "classical": "ok"
+        },
+        {
+          "rule": "CFG-TLS-OLD",
+          "file": "config/settings.yaml",
+          "line": 6,
+          "snippet": "min_version: TLSv1",
+          "primitive": "TLS mínimo legado",
+          "family": "TLS",
+          "usage": "protocol",
+          "quantum": "none",
+          "classical": "broken"
+        },
+        {
+          "rule": "CFG-AES128",
+          "file": "config/settings.yaml",
+          "line": 9,
+          "snippet": "data_key_bits: 128",
+          "primitive": "AES-128 em config",
+          "family": "AES",
+          "usage": "symmetric",
+          "quantum": "grover",
+          "classical": "ok"
+        },
+        {
+          "rule": "PY-MD5",
+          "file": "src/legacy_utils.py",
+          "line": 6,
+          "snippet": "return hashlib.md5(body).hexdigest()",
+          "primitive": "MD5",
+          "family": "HASH",
+          "usage": "hash",
+          "quantum": "none",
+          "classical": "broken"
+        },
+        {
+          "rule": "PY-SHA1",
+          "file": "src/legacy_utils.py",
+          "line": 10,
+          "snippet": "return hashlib.sha1(data).hexdigest()",
+          "primitive": "SHA-1",
+          "family": "HASH",
+          "usage": "hash",
+          "quantum": "none",
+          "classical": "broken"
+        },
+        {
+          "rule": "PY-ECDH",
+          "file": "src/partner_link.py",
+          "line": 12,
+          "snippet": "shared = OUR_KEY.exchange(ec.ECDH(), peer)",
+          "primitive": "ECDH key agreement",
+          "family": "ECC",
+          "usage": "key-establishment",
+          "quantum": "shor",
+          "classical": "ok"
+        },
+        {
+          "rule": "PY-EC-GEN",
+          "file": "src/partner_link.py",
+          "line": 17,
+          "snippet": "return ec.generate_private_key(ec.SECP256R1())",
+          "primitive": "EC keygen",
+          "family": "ECC",
+          "usage": "key-establishment",
+          "quantum": "shor",
+          "classical": "ok"
+        },
+        {
+          "rule": "PY-JWT-RS",
+          "file": "src/tokens.py",
+          "line": 13,
+          "snippet": "return jwt.encode(claims, PRIVATE_KEY, algorithm=\"RS256\")",
+          "primitive": "JWT RSA/ECDSA signature",
+          "family": "RSA/ECC",
+          "usage": "signature",
+          "quantum": "shor",
+          "classical": "ok"
+        },
+        {
+          "rule": "PY-RSA-GEN",
+          "file": "src/vault.py",
+          "line": 13,
+          "snippet": "KEK = rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+          "primitive": "RSA keygen",
+          "family": "RSA",
+          "usage": "encryption",
+          "quantum": "shor",
+          "classical": "ok"
+        },
+        {
+          "rule": "PY-RSA-OAEP",
+          "file": "src/vault.py",
+          "line": 21,
+          "snippet": "dek, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))",
+          "primitive": "RSA-OAEP (key wrapping)",
+          "family": "RSA",
+          "usage": "encryption",
+          "quantum": "shor",
+          "classical": "ok"
+        },
+        {
+          "rule": "PY-AES128",
+          "file": "src/vault.py",
+          "line": 17,
+          "snippet": "dek = AESGCM.generate_key(bit_length=128)",
+          "primitive": "AES-128",
+          "family": "AES",
+          "usage": "symmetric",
+          "quantum": "grover",
+          "classical": "ok"
+        },
+        {
+          "rule": "JS-RSA-GEN",
+          "file": "src/webhook-signer.js",
+          "line": 4,
+          "snippet": "const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });",
+          "primitive": "RSA keygen",
+          "family": "RSA",
+          "usage": "signature",
+          "quantum": "shor",
+          "classical": "ok"
+        },
+        {
+          "rule": "JS-SIGN-SHA1",
+          "file": "src/webhook-signer.js",
+          "line": 7,
+          "snippet": "const signer = crypto.createSign('RSA-SHA1');",
+          "primitive": "RSA-SHA1 signature",
+          "family": "RSA",
+          "usage": "signature",
+          "quantum": "shor",
+          "classical": "broken"
+        }
+      ],
+      "certificates": [
+        {
+          "source": "file:payments-api/keys/trusted_root_2016.crt",
+          "subject": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "self_signed": true,
+          "is_ca": true,
+          "serial": "568b77e48663a1a269473aa95cc7c74e81420a39",
+          "not_before": "2026-12-04",
+          "not_after": "2046-11-29",
+          "validity_days": 7300,
+          "expired": false,
+          "expires_year": 2046,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          },
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          "sha256": "b9800f83113e078176a758167f55edac54c1f31bb5ea05ba3204c353e02bf481"
+        }
+      ],
+      "keys": [
+        {
+          "path": "payments-api/keys/ecdh_static_p256.pem",
+          "private": true,
+          "key_type": "EC",
+          "key_bits": 256,
+          "key_curve": "secp256r1",
+          "key": {
+            "family": "ECC",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "ECDSA P-256"
+          }
+        },
+        {
+          "path": "payments-api/keys/jwt_signing_rs256.pem",
+          "private": true,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          }
+        },
+        {
+          "path": "payments-api/keys/partner_bank_rsa_pub.pem",
+          "private": false,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          }
+        }
+      ]
+    },
+    {
+      "id": "internal-pki",
+      "name": "PKI interna (raízes e chaves em disco)",
+      "type": "files",
+      "path": "lab/pki/out/baseline",
+      "remediated_path": "lab/pki/out/remediated",
+      "owner": "Segurança da Informação",
+      "product": "OpenSSL CA",
+      "criticality": 5,
+      "data_classification": "Restrito (raiz de confiança)",
+      "data_shelf_life_years": 20,
+      "migration_years": 3,
+      "internet_facing": false,
+      "upgradeable": true,
+      "status": "ok",
+      "scanned_path": "lab/pki/out/baseline",
+      "certificates": [
+        {
+          "source": "file:baseline/api-gateway.chain.crt",
+          "subject": "CN=api-gateway.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "self_signed": false,
+          "is_ca": false,
+          "serial": "43e51f4f2e8f68b340a920e232befc3ee656d5f0",
+          "not_before": "2026-12-04",
+          "not_after": "2029-03-08",
+          "validity_days": 825,
+          "expired": false,
+          "expires_year": 2029,
+          "key_type": "EC",
+          "key_bits": 256,
+          "key_curve": "secp256r1",
+          "key": {
+            "family": "ECC",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "ECDSA P-256"
+          },
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          "sha256": "46a09f785d63b6314f97b12596d579378202cf8a1820a208759363af840b5a1b"
+        },
+        {
+          "source": "file:baseline/api-gateway.chain.crt",
+          "subject": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "self_signed": true,
+          "is_ca": true,
+          "serial": "568b77e48663a1a269473aa95cc7c74e81420a39",
+          "not_before": "2026-12-04",
+          "not_after": "2046-11-29",
+          "validity_days": 7300,
+          "expired": false,
+          "expires_year": 2046,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          },
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          "sha256": "b9800f83113e078176a758167f55edac54c1f31bb5ea05ba3204c353e02bf481"
+        },
+        {
+          "source": "file:baseline/corp-web.chain.crt",
+          "subject": "CN=corp-web.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=NovaFin Root CA 2016,O=NovaFin (ficticia),C=BR",
+          "self_signed": false,
+          "is_ca": false,
+          "serial": "43e51f4f2e8f68b340a920e232befc3ee656d5ef",
+          "not_before": "2026-12-04",
+          "not_after": "2029-03-08",
+          "validity_days": 825,
+          "expired": false,
+          "expires_year": 2029,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          },
+          "signature_algorithm": "sha256WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok"
+          },
+          "sha256": "6409ed5226412367fb8aa02686b54dce3c585a54923b2d12d4c8474107751a45"
+        },
+        {
+          "source": "file:baseline/legacy-portal.crt",
+          "subject": "CN=legacy-portal.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "issuer": "CN=legacy-portal.novafin.lab,O=NovaFin (ficticia),C=BR",
+          "self_signed": true,
+          "is_ca": false,
+          "serial": "5d631b300af4362d2773a52d86f9d996e044730b",
+          "not_before": "2026-12-04",
+          "not_after": "2036-12-01",
+          "validity_days": 3650,
+          "expired": false,
+          "expires_year": 2036,
+          "key_type": "RSA",
+          "key_bits": 1024,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "broken",
+            "cnsa1": false,
+            "label": "RSA-1024"
+          },
+          "signature_algorithm": "sha1WithRSAEncryption",
+          "signature": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "broken"
+          },
+          "sha256": "ee16c572aa4953cc8916cdf40ab0e823b8da2cb2f20da5c13051e785c11291d1"
+        }
+      ],
+      "keys": [
+        {
+          "path": "baseline/api-gateway.key",
+          "private": true,
+          "key_type": "EC",
+          "key_bits": 256,
+          "key_curve": "secp256r1",
+          "key": {
+            "family": "ECC",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "ECDSA P-256"
+          }
+        },
+        {
+          "path": "baseline/corp-web.key",
+          "private": true,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          }
+        },
+        {
+          "path": "baseline/legacy-portal.key",
+          "private": true,
+          "key_type": "RSA",
+          "key_bits": 1024,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "broken",
+            "cnsa1": false,
+            "label": "RSA-1024"
+          }
+        },
+        {
+          "path": "baseline/root-ca.key",
+          "private": true,
+          "key_type": "RSA",
+          "key_bits": 2048,
+          "key_curve": null,
+          "key": {
+            "family": "RSA",
+            "quantum": "shor",
+            "classical": "ok",
+            "cnsa1": false,
+            "label": "RSA-2048"
+          }
+        }
+      ]
+    }
+  ],
+  "external": {
+    "nmap": {
+      "tool": "nmap",
+      "args": "nmap -Pn -sV -p 8443,9443,10443,2222 --script ssl-enum-ciphers,ssl-cert,ssh2-enum-algos,ssh-hostkey -oX results/baseline/raw/nmap.xml -oN results/baseline/raw/nmap.txt 127.0.0.1",
+      "version": "7.94SVN",
+      "ports": {
+        "2222": {
+          "service": "ssh",
+          "product": "OpenSSH 9.6p1 Ubuntu 3ubuntu13.20",
+          "scripts": {
+            "ssh-hostkey": "2048 90:d7:43:21:db:42:6b:1c:f3:77:3d:f2:38:72:7e:b1 (RSA)\n  256 f6:2e:99:02:27:0d:14:d9:0f:c5:04:c3:19:7e:34:a5 (ECDSA)",
+            "ssh2-enum-algos": {
+              "kex_algorithms": [
+                "diffie-hellman-group14-sha1",
+                "diffie-hellman-group-exchange-sha1",
+                "ecdh-sha2-nistp256",
+                "diffie-hellman-group14-sha256",
+                "ext-info-s",
+                "kex-strict-s-v00@openssh.com"
+              ],
+              "server_host_key_algorithms": [
+                "rsa-sha2-256",
+                "ssh-rsa",
+                "ecdsa-sha2-nistp256"
+              ],
+              "encryption_algorithms": [
+                "aes128-cbc",
+                "aes256-cbc",
+                "aes128-ctr",
+                "aes256-ctr"
+              ],
+              "mac_algorithms": [
+                "hmac-sha1",
+                "hmac-sha2-256"
+              ],
+              "compression_algorithms": [
+                "none",
+                "zlib@openssh.com"
+              ]
+            }
+          }
+        },
+        "8443": {
+          "service": "http",
+          "product": "nginx 1.28.0",
+          "scripts": {
+            "http-server-header": "nginx/1.28.0",
+            "ssl-enum-ciphers": {
+              "protocols": {
+                "TLSv1.0": {
+                  "ciphers": [
+                    {
+                      "name": "TLS_RSA_WITH_AES_128_CBC_SHA",
+                      "kex_info": "rsa 1024",
+                      "strength": "F"
+                    },
+                    {
+                      "name": "TLS_RSA_WITH_AES_256_CBC_SHA",
+                      "kex_info": "rsa 1024",
+                      "strength": "F"
+                    },
+                    {
+                      "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+                      "kex_info": "ecdh_x25519",
+                      "strength": "F"
+                    }
+                  ],
+                  "warnings": [
+                    "Insecure certificate signature (SHA1), score capped at F"
+                  ]
+                },
+                "TLSv1.1": {
+                  "ciphers": [
+                    {
+                      "name": "TLS_RSA_WITH_AES_128_CBC_SHA",
+                      "kex_info": "rsa 1024",
+                      "strength": "F"
+                    },
+                    {
+                      "name": "TLS_RSA_WITH_AES_256_CBC_SHA",
+                      "kex_info": "rsa 1024",
+                      "strength": "F"
+                    },
+                    {
+                      "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+                      "kex_info": "ecdh_x25519",
+                      "strength": "F"
+                    }
+                  ],
+                  "warnings": [
+                    "Insecure certificate signature (SHA1), score capped at F"
+                  ]
+                },
+                "TLSv1.2": {
+                  "ciphers": [
+                    {
+                      "name": "TLS_RSA_WITH_AES_128_CBC_SHA",
+                      "kex_info": "rsa 1024",
+                      "strength": "F"
+                    },
+                    {
+                      "name": "TLS_RSA_WITH_AES_256_CBC_SHA",
+                      "kex_info": "rsa 1024",
+                      "strength": "F"
+                    },
+                    {
+                      "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA",
+                      "kex_info": "ecdh_x25519",
+                      "strength": "F"
+                    }
+                  ],
+                  "warnings": [
+                    "Insecure certificate signature (SHA1), score capped at F"
+                  ]
+                }
+              },
+              "least_strength": "F",
+              "raw": "TLSv1.0: \n    ciphers: \n      TLS_RSA_WITH_AES_128_CBC_SHA (rsa 1024) - F\n      TLS_RSA_WITH_AES_256_CBC_SHA (rsa 1024) - F\n      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (ecdh_x25519) - F\n    compressors: \n      NULL\n    cipher preference: server\n    warnings: \n      Insecure certificate signature (SHA1), score capped at F\n  TLSv1.1: \n    ciphers: \n      TLS_RSA_WITH_AES_128_CBC_SHA (rsa 1024) - F\n      TLS_RSA_WITH_AES_256_CBC_SHA (rsa 1024) - F\n      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (ecdh_x25519) - F\n    compressors: \n      NULL\n    cipher preference: server\n    warnings: \n      Insecure certificate signature (SHA1), score capped at F\n  TLSv1.2: \n    ciphers: \n      TLS_RSA_WITH_AES_128_CBC_SHA (rsa 1024) - F\n      TLS_RSA_WITH_AES_256_CBC_SHA (rsa 1024) - F\n      TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (ecdh_x25519) - F\n    compressors: \n      NULL\n    cipher preference: server\n    warnings: \n      Insecure certificate signature (SHA1), score capped at F\n  least strength: F"
+            },
+            "ssl-cert": "Subject: commonName=legacy-portal.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR\nSubject Alternative Name: DNS:legacy-portal.novafin.lab, DNS:localhost, IP Address:127.0.0.1\nIssuer: commonName=legacy-portal.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR\nPublic Key type: rsa\nPublic Key bits: 1024\nSignature Algorithm: sha1WithRSAEncryption\nNot valid before: 2026-12-04T16:26:21\nNot valid after:  2036-12-01T16:26:21\nMD5:   4026:3bbe:b5a5:a9d5:3954:8506:b9bb:d526\nSHA-1: 9b69:d4da:afb1:5d88:ab56:9c39:1377:0694:4408:12a5"
+          }
+        },
+        "9443": {
+          "service": "http",
+          "product": "nginx 1.28.0",
+          "scripts": {
+            "http-server-header": "nginx/1.28.0",
+            "ssl-cert": "Subject: commonName=corp-web.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR\nSubject Alternative Name: DNS:corp-web.novafin.lab, DNS:localhost, IP Address:127.0.0.1\nIssuer: commonName=NovaFin Root CA 2016/organizationName=NovaFin (ficticia)/countryName=BR\nPublic Key type: rsa\nPublic Key bits: 2048\nSignature Algorithm: sha256WithRSAEncryption\nNot valid before: 2026-12-04T16:26:21\nNot valid after:  2029-03-08T16:26:21\nMD5:   023f:ce21:ae96:7898:3bb3:946c:9cec:253a\nSHA-1: f3bf:78f6:fb2c:0c90:e87a:4cda:716c:c24b:147b:ce79",
+            "ssl-enum-ciphers": {
+              "protocols": {
+                "TLSv1.2": {
+                  "ciphers": [
+                    {
+                      "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+                      "kex_info": "secp256r1",
+                      "strength": "A"
+                    },
+                    {
+                      "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+                      "kex_info": "secp256r1",
+                      "strength": "A"
+                    },
+                    {
+                      "name": "TLS_RSA_WITH_AES_256_GCM_SHA384",
+                      "kex_info": "rsa 2048",
+                      "strength": "A"
+                    },
+                    {
+                      "name": "TLS_RSA_WITH_AES_128_GCM_SHA256",
+                      "kex_info": "rsa 2048",
+                      "strength": "A"
+                    }
+                  ],
+                  "warnings": []
+                }
+              },
+              "least_strength": "A",
+              "raw": "TLSv1.2: \n    ciphers: \n      TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (secp256r1) - A\n      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A\n      TLS_RSA_WITH_AES_256_GCM_SHA384 (rsa 2048) - A\n      TLS_RSA_WITH_AES_128_GCM_SHA256 (rsa 2048) - A\n    compressors: \n      NULL\n    cipher preference: server\n  least strength: A"
+            }
+          }
+        },
+        "10443": {
+          "service": "http",
+          "product": "nginx 1.28.0",
+          "scripts": {
+            "http-server-header": "nginx/1.28.0",
+            "ssl-cert": "Subject: commonName=api-gateway.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR\nSubject Alternative Name: DNS:api-gateway.novafin.lab, DNS:localhost, IP Address:127.0.0.1\nIssuer: commonName=NovaFin Root CA 2016/organizationName=NovaFin (ficticia)/countryName=BR\nPublic Key type: ec\nPublic Key bits: 256\nSignature Algorithm: sha256WithRSAEncryption\nNot valid before: 2026-12-04T16:26:21\nNot valid after:  2029-03-08T16:26:21\nMD5:   1609:fda9:6b52:51b9:2603:d15d:5cc0:3b10\nSHA-1: d57b:19c3:24f0:c166:7b71:c564:86ed:0ea0:68e9:3030",
+            "ssl-enum-ciphers": {
+              "protocols": {
+                "TLSv1.2": {
+                  "ciphers": [
+                    {
+                      "name": "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256",
+                      "kex_info": "secp256r1",
+                      "strength": "A"
+                    },
+                    {
+                      "name": "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384",
+                      "kex_info": "secp256r1",
+                      "strength": "A"
+                    },
+                    {
+                      "name": "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256",
+                      "kex_info": "secp256r1",
+                      "strength": "A"
+                    }
+                  ],
+                  "warnings": []
+                },
+                "TLSv1.3": {
+                  "ciphers": [
+                    {
+                      "name": "TLS_AKE_WITH_AES_128_GCM_SHA256",
+                      "kex_info": "secp256r1",
+                      "strength": "A"
+                    },
+                    {
+                      "name": "TLS_AKE_WITH_AES_256_GCM_SHA384",
+                      "kex_info": "secp256r1",
+                      "strength": "A"
+                    },
+                    {
+                      "name": "TLS_AKE_WITH_CHACHA20_POLY1305_SHA256",
+                      "kex_info": "secp256r1",
+                      "strength": "A"
+                    }
+                  ],
+                  "warnings": []
+                }
+              },
+              "least_strength": "A",
+              "raw": "TLSv1.2: \n    ciphers: \n      TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 (secp256r1) - A\n      TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A\n      TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 (secp256r1) - A\n    compressors: \n      NULL\n    cipher preference: client\n  TLSv1.3: \n    ciphers: \n      TLS_AKE_WITH_AES_128_GCM_SHA256 (secp256r1) - A\n      TLS_AKE_WITH_AES_256_GCM_SHA384 (secp256r1) - A\n      TLS_AKE_WITH_CHACHA20_POLY1305_SHA256 (secp256r1) - A\n    cipher preference: client\n  least strength: A"
+            }
+          }
+        }
+      }
+    },
+    "testssl": {
+      "10443": {
+        "tool": "testssl.sh",
+        "counts": {
+          "CRITICAL": 0,
+          "HIGH": 1,
+          "MEDIUM": 2,
+          "LOW": 0,
+          "WARN": 3,
+          "INFO": 47,
+          "OK": 37,
+          "DEBUG": 0
+        },
+        "notable": [
+          {
+            "id": "cert_revocation",
+            "severity": "HIGH",
+            "finding": "Neither CRL nor OCSP URI provided"
+          },
+          {
+            "id": "FS_KEMs",
+            "severity": "MEDIUM",
+            "finding": "No KEMs offered, no PQ safe key exchange"
+          },
+          {
+            "id": "cert_extlifeSpan",
+            "severity": "MEDIUM",
+            "finding": "825 > 398 days"
+          }
+        ],
+        "groups": [
+          {
+            "id": "FS_KEMs",
+            "finding": "No KEMs offered, no PQ safe key exchange"
+          },
+          {
+            "id": "FS_ECDHE_curves",
+            "finding": "prime256v1 X25519"
+          }
+        ],
+        "artifacts": []
+      },
+      "8443": {
+        "tool": "testssl.sh",
+        "counts": {
+          "CRITICAL": 1,
+          "HIGH": 2,
+          "MEDIUM": 4,
+          "LOW": 5,
+          "WARN": 3,
+          "INFO": 41,
+          "OK": 28,
+          "DEBUG": 0
+        },
+        "notable": [
+          {
+            "id": "cert_chain_of_trust",
+            "severity": "CRITICAL",
+            "finding": "failed (chain incomplete)."
+          },
+          {
+            "id": "cert_extlifeSpan",
+            "severity": "HIGH",
+            "finding": "3650 days"
+          },
+          {
+            "id": "cert_revocation",
+            "severity": "HIGH",
+            "finding": "Neither CRL nor OCSP URI provided"
+          },
+          {
+            "id": "FS_KEMs",
+            "severity": "MEDIUM",
+            "finding": "No KEMs offered, no PQ safe key exchange"
+          },
+          {
+            "id": "cert_signatureAlgorithm",
+            "severity": "MEDIUM",
+            "finding": "SHA1 with RSA"
+          },
+          {
+            "id": "cert_keySize",
+            "severity": "MEDIUM",
+            "finding": "RSA 1024 bits (exponent is 65537)"
+          },
+          {
+            "id": "BEAST_CBC_TLS1",
+            "severity": "MEDIUM",
+            "finding": "AES128-SHA AES256-SHA ECDHE-RSA-AES128-SHA"
+          },
+          {
+            "id": "TLS1",
+            "severity": "LOW",
+            "finding": "offered (deprecated)"
+          },
+          {
+            "id": "TLS1_1",
+            "severity": "LOW",
+            "finding": "offered (deprecated)"
+          },
+          {
+            "id": "FS_TLS12_sig_algs",
+            "severity": "LOW",
+            "finding": "RSA-PSS-RSAE+SHA256 RSA-PSS-RSAE+SHA384 RSA+SHA256 RSA+SHA384 RSA+SHA512 RSA+SHA224 RSA+SHA1"
+          },
+          {
+            "id": "BEAST",
+            "severity": "LOW",
+            "finding": "VULNERABLE -- but also supports higher protocols  TLSv1.1 TLSv1.2 (likely mitigated)"
+          },
+          {
+            "id": "LUCKY13",
+            "severity": "LOW",
+            "finding": "potentially vulnerable, uses TLS CBC ciphers"
+          }
+        ],
+        "groups": [
+          {
+            "id": "FS_KEMs",
+            "finding": "No KEMs offered, no PQ safe key exchange"
+          },
+          {
+            "id": "FS_ECDHE_curves",
+            "finding": "prime256v1 secp384r1 secp521r1 X25519 X448"
+          }
+        ],
+        "artifacts": []
+      },
+      "9443": {
+        "tool": "testssl.sh",
+        "counts": {
+          "CRITICAL": 0,
+          "HIGH": 1,
+          "MEDIUM": 2,
+          "LOW": 0,
+          "WARN": 3,
+          "INFO": 49,
+          "OK": 34,
+          "DEBUG": 0
+        },
+        "notable": [
+          {
+            "id": "cert_revocation",
+            "severity": "HIGH",
+            "finding": "Neither CRL nor OCSP URI provided"
+          },
+          {
+            "id": "FS_KEMs",
+            "severity": "MEDIUM",
+            "finding": "No KEMs offered, no PQ safe key exchange"
+          },
+          {
+            "id": "cert_extlifeSpan",
+            "severity": "MEDIUM",
+            "finding": "825 > 398 days"
+          }
+        ],
+        "groups": [
+          {
+            "id": "FS_KEMs",
+            "finding": "No KEMs offered, no PQ safe key exchange"
+          },
+          {
+            "id": "FS_ECDHE_curves",
+            "finding": "prime256v1"
+          }
+        ],
+        "artifacts": []
+      }
+    },
+    "pcap": {
+      "tool": "tshark",
+      "file": "handshakes.pcapng",
+      "flows": {
+        "8443": {
+          "client_hellos": 2,
+          "server_hellos": 2,
+          "max_client_hello_bytes": 1515,
+          "client_profiles": [
+            {
+              "client_hello_bytes": 1515,
+              "key_shares_offered": [
+                "X25519MLKEM768",
+                "x25519"
+              ]
+            },
+            {
+              "client_hello_bytes": 294,
+              "key_shares_offered": [
+                "x25519"
+              ]
+            }
+          ],
+          "negotiated": [
+            {
+              "version": "TLSv1.2",
+              "group": null
+            }
+          ]
+        },
+        "9443": {
+          "client_hellos": 2,
+          "server_hellos": 2,
+          "max_client_hello_bytes": 1515,
+          "client_profiles": [
+            {
+              "client_hello_bytes": 1515,
+              "key_shares_offered": [
+                "X25519MLKEM768",
+                "x25519"
+              ]
+            },
+            {
+              "client_hello_bytes": 294,
+              "key_shares_offered": [
+                "x25519"
+              ]
+            }
+          ],
+          "negotiated": [
+            {
+              "version": "TLSv1.2",
+              "group": null
+            }
+          ]
+        },
+        "10443": {
+          "client_hellos": 2,
+          "server_hellos": 2,
+          "max_client_hello_bytes": 1515,
+          "client_profiles": [
+            {
+              "client_hello_bytes": 1515,
+              "key_shares_offered": [
+                "X25519MLKEM768",
+                "x25519"
+              ]
+            },
+            {
+              "client_hello_bytes": 294,
+              "key_shares_offered": [
+                "x25519"
+              ]
+            }
+          ],
+          "negotiated": [
+            {
+              "version": "TLSv1.3",
+              "group": "x25519"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

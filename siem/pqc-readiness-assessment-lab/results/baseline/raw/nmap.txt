@@ -1,0 +1,131 @@
+# Nmap 7.94SVN scan initiated Fri Dec  4 13:26:27 2026 as: nmap -Pn -sV -p 8443,9443,10443,2222 --script ssl-enum-ciphers,ssl-cert,ssh2-enum-algos,ssh-hostkey -oX ./results/baseline/raw/nmap.xml -oN ./results/baseline/raw/nmap.txt 127.0.0.1
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000048s latency).
+
+PORT      STATE SERVICE  VERSION
+2222/tcp  open  ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   2048 90:d7:43:21:db:42:6b:1c:f3:77:3d:f2:38:72:7e:b1 (RSA)
+|_  256 f6:2e:99:02:27:0d:14:d9:0f:c5:04:c3:19:7e:34:a5 (ECDSA)
+| ssh2-enum-algos: 
+|   kex_algorithms: (6)
+|       diffie-hellman-group14-sha1
+|       diffie-hellman-group-exchange-sha1
+|       ecdh-sha2-nistp256
+|       diffie-hellman-group14-sha256
+|       ext-info-s
+|       kex-strict-s-v00@openssh.com
+|   server_host_key_algorithms: (3)
+|       rsa-sha2-256
+|       ssh-rsa
+|       ecdsa-sha2-nistp256
+|   encryption_algorithms: (4)
+|       aes128-cbc
+|       aes256-cbc
+|       aes128-ctr
+|       aes256-ctr
+|   mac_algorithms: (2)
+|       hmac-sha1
+|       hmac-sha2-256
+|   compression_algorithms: (2)
+|       none
+|_      zlib@openssh.com
+8443/tcp  open  ssl/http nginx 1.28.0
+|_http-server-header: nginx/1.28.0
+| ssl-enum-ciphers: 
+|   TLSv1.0: 
+|     ciphers: 
+|       TLS_RSA_WITH_AES_128_CBC_SHA (rsa 1024) - F
+|       TLS_RSA_WITH_AES_256_CBC_SHA (rsa 1024) - F
+|       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (ecdh_x25519) - F
+|     compressors: 
+|       NULL
+|     cipher preference: server
+|     warnings: 
+|       Insecure certificate signature (SHA1), score capped at F
+|   TLSv1.1: 
+|     ciphers: 
+|       TLS_RSA_WITH_AES_128_CBC_SHA (rsa 1024) - F
+|       TLS_RSA_WITH_AES_256_CBC_SHA (rsa 1024) - F
+|       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (ecdh_x25519) - F
+|     compressors: 
+|       NULL
+|     cipher preference: server
+|     warnings: 
+|       Insecure certificate signature (SHA1), score capped at F
+|   TLSv1.2: 
+|     ciphers: 
+|       TLS_RSA_WITH_AES_128_CBC_SHA (rsa 1024) - F
+|       TLS_RSA_WITH_AES_256_CBC_SHA (rsa 1024) - F
+|       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA (ecdh_x25519) - F
+|     compressors: 
+|       NULL
+|     cipher preference: server
+|     warnings: 
+|       Insecure certificate signature (SHA1), score capped at F
+|_  least strength: F
+| ssl-cert: Subject: commonName=legacy-portal.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR
+| Subject Alternative Name: DNS:legacy-portal.novafin.lab, DNS:localhost, IP Address:127.0.0.1
+| Issuer: commonName=legacy-portal.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR
+| Public Key type: rsa
+| Public Key bits: 1024
+| Signature Algorithm: sha1WithRSAEncryption
+| Not valid before: 2026-12-04T16:26:21
+| Not valid after:  2036-12-01T16:26:21
+| MD5:   4026:3bbe:b5a5:a9d5:3954:8506:b9bb:d526
+|_SHA-1: 9b69:d4da:afb1:5d88:ab56:9c39:1377:0694:4408:12a5
+9443/tcp  open  ssl/http nginx 1.28.0
+|_http-server-header: nginx/1.28.0
+| ssl-cert: Subject: commonName=corp-web.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR
+| Subject Alternative Name: DNS:corp-web.novafin.lab, DNS:localhost, IP Address:127.0.0.1
+| Issuer: commonName=NovaFin Root CA 2016/organizationName=NovaFin (ficticia)/countryName=BR
+| Public Key type: rsa
+| Public Key bits: 2048
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2026-12-04T16:26:21
+| Not valid after:  2029-03-08T16:26:21
+| MD5:   023f:ce21:ae96:7898:3bb3:946c:9cec:253a
+|_SHA-1: f3bf:78f6:fb2c:0c90:e87a:4cda:716c:c24b:147b:ce79
+| ssl-enum-ciphers: 
+|   TLSv1.2: 
+|     ciphers: 
+|       TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (secp256r1) - A
+|       TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A
+|       TLS_RSA_WITH_AES_256_GCM_SHA384 (rsa 2048) - A
+|       TLS_RSA_WITH_AES_128_GCM_SHA256 (rsa 2048) - A
+|     compressors: 
+|       NULL
+|     cipher preference: server
+|_  least strength: A
+10443/tcp open  ssl/http nginx 1.28.0
+|_http-server-header: nginx/1.28.0
+| ssl-cert: Subject: commonName=api-gateway.novafin.lab/organizationName=NovaFin (ficticia)/countryName=BR
+| Subject Alternative Name: DNS:api-gateway.novafin.lab, DNS:localhost, IP Address:127.0.0.1
+| Issuer: commonName=NovaFin Root CA 2016/organizationName=NovaFin (ficticia)/countryName=BR
+| Public Key type: ec
+| Public Key bits: 256
+| Signature Algorithm: sha256WithRSAEncryption
+| Not valid before: 2026-12-04T16:26:21
+| Not valid after:  2029-03-08T16:26:21
+| MD5:   1609:fda9:6b52:51b9:2603:d15d:5cc0:3b10
+|_SHA-1: d57b:19c3:24f0:c166:7b71:c564:86ed:0ea0:68e9:3030
+| ssl-enum-ciphers: 
+|   TLSv1.2: 
+|     ciphers: 
+|       TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A
+|       TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 (secp256r1) - A
+|     compressors: 
+|       NULL
+|     cipher preference: client
+|   TLSv1.3: 
+|     ciphers: 
+|       TLS_AKE_WITH_AES_128_GCM_SHA256 (secp256r1) - A
+|       TLS_AKE_WITH_AES_256_GCM_SHA384 (secp256r1) - A
+|       TLS_AKE_WITH_CHACHA20_POLY1305_SHA256 (secp256r1) - A
+|     cipher preference: client
+|_  least strength: A
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Dec  4 13:26:39 2026 -- 1 IP address (1 host up) scanned in 12.47 seconds
